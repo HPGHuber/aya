@@ -11,17 +11,23 @@
     "pqSignature": "ML-DSA-87 (NIST FIPS 204)"
   },
   "endpoints": {
+    "browser": "https://wodaonce.web.app/browser",
+    "ansRegistry": "https://wodaonce.web.app/aya-registry.json",
     "portal": "https://wodaonce.web.app/standard",
     "sdk": "https://wodaonce.web.app/aya-sdk.js",
     "llmsTxt": "https://wodaonce.web.app/llms.txt",
     "repository": "https://github.com/HPGHuber/aya",
     "schemas": {
       "ucp4": "https://wodaonce.web.app/schemas/ucp-4.0.schema.json",
-      "ayaDid1": "https://wodaonce.web.app/schemas/aya-did-1.0.schema.json"
+      "ayaDid1": "https://wodaonce.web.app/schemas/aya-did-1.0.schema.json",
+      "ayaName1": "https://wodaonce.web.app/schemas/aya-name-1.0.schema.json"
     },
     "referenceOrganisms": {
-      "necoWorldCurrency": "aya://wodaonce.web.app/neco-currency",
-      "eudiWallet": "aya://wodaonce.web.app/eudi-wallet"
+      "woda": "aya://woda",
+      "necoWorldCurrency": "aya://neco",
+      "eudiWallet": "aya://eudi",
+      "onceForge": "aya://forge",
+      "openStandard": "aya://standard"
     }
   }
 }

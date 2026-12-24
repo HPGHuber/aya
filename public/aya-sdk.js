@@ -253,11 +253,26 @@
           action,
           timestamp,
           sha512: digest.slice(0, 32),
+          digestSha512: digest.slice(0, 32),
           signature,
           verified,
         };
       },
     };
+  }
+
+  async function resolveName(rawUri, registryUrl = 'https://wodaonce.web.app/aya-registry.json') {
+    const clean = String(rawUri || '').trim().toLowerCase().replace(/^(web\+)?aya:\/\//i, '').replace(/\/.*$/, '');
+    if (!clean) return null;
+    try {
+      const resp = await fetch(registryUrl);
+      if (resp.ok) {
+        const data = await resp.json();
+        const hit = (data?.names || []).find((n) => n.name === clean);
+        if (hit) return hit;
+      }
+    } catch {}
+    return null;
   }
 
   root.AYA = {
@@ -266,6 +281,7 @@
     init,
     createDid,
     parseUri,
+    resolveName,
     defineObject,
     validateUcp,
     validateDid,

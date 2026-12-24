@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wodaonce.web.app/schemas/aya-name-1.0.schema.json",
+  "title": "AYA° Name Record (ANS 1.0 — ICANN-Free Dotless Naming)",
+  "description": "Self-certifying, TLD-free, ICANN-free name record binding a dotless AYA° root name (such as aya://woda or aya://neco) to an AYA°DID owner and verifiable Web4 target.",
+  "type": "object",
+  "required": ["ans", "name", "uri", "title", "ownerDid", "kind", "target", "rootHash", "createdAt"],
+  "properties": {
+    "ans": {
+      "const": "1.0",
+      "description": "AYA° Name System version."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,31}$",
+      "description": "ICANN-free, dotless, TLD-free root label (e.g. woda, neco, eudi)."
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^aya://[a-z0-9][a-z0-9-]{1,31}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "ownerDid": {
+      "type": "string",
+      "pattern": "^did:aya:pq1-[a-z0-9]{16,64}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["genesis", "community", "person", "org", "currency", "identity", "protocol", "app"]
+    },
+    "target": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["ecosystem", "serverless-page", "external-mirror"]
+        },
+        "path": { "type": "string" },
+        "html": { "type": "string" },
+        "ucpId": { "type": "string" }
+      }
+    },
+    "rootHash": {
+      "type": "string",
+      "description": "SHA-512 content integrity digest for zero-CA verification."
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "algorithm": { "type": "string" },
+        "digestSha512": { "type": "string" },
+        "proof": { "type": "string" },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

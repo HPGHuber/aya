@@ -1,0 +1,48 @@
+{
+  "name": "AYA° Browser — Quantum-Secure Serverless Web",
+  "short_name": "AYA° Browser",
+  "description": "Installable ICANN-free Web4 browser resolving dotless aya://woda, aya://neco, and aya://eudi namespaces with post-quantum AYA°DID identity.",
+  "start_url": "/browser?uri=aya://woda",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#0A0E14",
+  "theme_color": "#0A0E14",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/aya-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+aya",
+      "url": "/browser?uri=%s"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Open aya://woda",
+      "short_name": "aya://woda",
+      "url": "/browser?uri=aya://woda"
+    },
+    {
+      "name": "Open aya://neco",
+      "short_name": "aya://neco",
+      "url": "/browser?uri=aya://neco"
+    },
+    {
+      "name": "Open aya://eudi",
+      "short_name": "aya://eudi",
+      "url": "/browser?uri=aya://eudi"
+    },
+    {
+      "name": "Claim Dotless AYA° Name",
+      "short_name": "aya://names",
+      "url": "/browser?uri=aya://names"
+    }
+  ]
+}

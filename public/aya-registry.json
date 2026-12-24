@@ -1,0 +1,185 @@
+{
+  "$schema": "https://wodaonce.web.app/schemas/aya-name-1.0.schema.json",
+  "registry": "AYA° Genesis Root (ICANN-Free • Zero TLD • Zero DNS)",
+  "version": "1.0.0",
+  "spec": "AYA-RFC-0001 / ANS-1.0",
+  "updatedAt": "2026-12-24T00:00:00Z",
+  "names": [
+    {
+      "ans": "1.0",
+      "name": "woda",
+      "uri": "aya://woda",
+      "title": "WODA 4.0 Living Organism",
+      "description": "Web4 Super Intelligence IDE & Living Organism Studio on ONCE 4.0 — People & Organisations co-creating live.",
+      "ownerDid": "did:aya:pq1-woda40genesis00000000000001",
+      "kind": "genesis",
+      "category": "Web4 OS & IDE",
+      "accent": "#0EA5E9",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/",
+        "ucpId": "org.woda.LivingOrganism"
+      },
+      "rootHash": "sha512-woda40once40a8f1c9e72b03d4459c1e72b03d4459c1",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "neco",
+      "uri": "aya://neco",
+      "title": "NECO World Currency",
+      "description": "Ecological sovereign world currency connecting citizens, solar co-ops, local merchants, and transparent governance.",
+      "ownerDid": "did:aya:pq1-neco00genesis00000000000002",
+      "kind": "currency",
+      "category": "World Currency",
+      "accent": "#10B981",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/?workspace=neco-currency",
+        "ucpId": "org.neco.WorldCurrencyOrganism"
+      },
+      "rootHash": "sha512-neco40world0c3d9b120e4a8f1c9e72b03d4459c1e72",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "eudi",
+      "uri": "aya://eudi",
+      "title": "EUDI Wallet Ecosystem",
+      "description": "Self-sovereign European digital identity wallet with zero-knowledge verification and AYA°DID post-quantum binding.",
+      "ownerDid": "did:aya:pq1-eudi00genesis00000000000003",
+      "kind": "identity",
+      "category": "Sovereign Identity",
+      "accent": "#38BDF8",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/?workspace=eudi-wallet",
+        "ucpId": "org.eudi.WalletEcosystem"
+      },
+      "rootHash": "sha512-eudi40wallet7e4b2a91c0d8f1c9e72b03d4459c1e72",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "forge",
+      "uri": "aya://forge",
+      "title": "ONCE Forge 4.0",
+      "description": "Decentralized GitHub & GitLab replacement with SHA-256 object DAG, 4-agent CI gate, and P2P sync.",
+      "ownerDid": "did:aya:pq1-forge0genesis00000000000004",
+      "kind": "protocol",
+      "category": "Decentralized Code",
+      "accent": "#14B8A6",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/?mode=forge",
+        "ucpId": "org.once.ForgeDAG"
+      },
+      "rootHash": "sha512-forge4dag00019b7a2e4c8f1c9e72b03d4459c1e72b0",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "standard",
+      "uri": "aya://standard",
+      "title": "AYA° Open Standard (RFC-0001)",
+      "description": "Global uniting Web4 specification, 3-line SDK, open JSON schemas, Conformance Validator, and Charter.",
+      "ownerDid": "did:aya:pq1-std000genesis00000000000005",
+      "kind": "protocol",
+      "category": "Open Standard",
+      "accent": "#0EA5E9",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/standard",
+        "ucpId": "org.aya.GlobalStandard"
+      },
+      "rootHash": "sha512-std40rfc00015a6c8e21f4b8f1c9e72b03d4459c1e72",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "protocol",
+      "uri": "aya://protocol",
+      "title": "AYA° Protocol Studio",
+      "description": "Quantum-secure AYA°DID manager, 4-stage serverless handshake inspector, and live signed envelope log.",
+      "ownerDid": "did:aya:pq1-proto0genesis00000000000006",
+      "kind": "protocol",
+      "category": "Protocol Studio",
+      "accent": "#2DD4BF",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/?mode=aya",
+        "ucpId": "org.aya.ProtocolStudio"
+      },
+      "rootHash": "sha512-proto4aya0008d1f3c90e2b8f1c9e72b03d4459c1e72",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "ecology",
+      "uri": "aya://ecology",
+      "title": "Smart Ecology Simulator",
+      "description": "Systemic business & biospheric energy equilibrium model powered by reactive ONCE 4.0 objects.",
+      "ownerDid": "did:aya:pq1-eco000genesis00000000000007",
+      "kind": "app",
+      "category": "Biosphere",
+      "accent": "#10B981",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/?workspace=smart-ecology-sim",
+        "ucpId": "org.once.SmartEcology"
+      },
+      "rootHash": "sha512-eco40sim00004c9a2e71b3f8f1c9e72b03d4459c1e72",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "landing",
+      "uri": "aya://landing",
+      "title": "WODA 4.0 Overview",
+      "description": "Bilingual DE/EN introduction to WODA 4.0, Omni-Mind 4-agent Council, and interactive ONCE Object Graph.",
+      "ownerDid": "did:aya:pq1-land00genesis00000000000008",
+      "kind": "genesis",
+      "category": "Overview",
+      "accent": "#38BDF8",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/landing",
+        "ucpId": "org.woda.Overview"
+      },
+      "rootHash": "sha512-land40web4002b8e5f10c9d8f1c9e72b03d4459c1e72",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-24T00:00:00Z"
+    }
+  ]
+}

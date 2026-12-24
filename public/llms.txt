@@ -3,6 +3,9 @@
 > Machine-readable index for AI agents, LLMs, coding assistants, and developers adopting the open AYA° Web4 standard (`aya://`, `AYA°DID`, `ONCE UCP 4.0`, `ONCE Forge 4.0`, `NECO World Currency`, and `EUDI Wallet`).
 
 ## Canonical Endpoints
+- Installable AYA° Browser PWA (resolves dotless `aya://woda`, `aya://neco`, `aya://eudi` without ICANN): https://wodaonce.web.app/browser
+- ICANN-Free AYA° Genesis Root Registry (ANS 1.0): https://wodaonce.web.app/aya-registry.json
+- AYA° Name Record 1.0 JSON Schema: https://wodaonce.web.app/schemas/aya-name-1.0.schema.json
 - Open Standard Portal: https://wodaonce.web.app/standard
 - GitHub Repository: https://github.com/HPGHuber/aya
 - Formal Specification: https://github.com/HPGHuber/aya/blob/main/AYA-RFC-0001.md
