@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WODA 4.0 auf ONCE 4.0 — Die nächste Generation der Web4 IDE</title>
+  <meta name="description" content="WODA 4.0 auf ONCE 4.0: Die nächste Generation der Web4-Entwicklungsumgebung mit Omni-Mind 4-Agenten Cognitive Council, interaktivem ONCE Objektgraph und Live-Runtime." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%230EA5E9' stroke-width='4' stroke-dasharray='110 70'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2314B8A6' stroke-width='4' stroke-dasharray='50 130' stroke-dashoffset='-120'/%3E%3Crect x='17' y='34' width='4' height='12' rx='2' fill='%230EA5E9'/%3E%3Crect x='23.5' y='28' width='4' height='18' rx='2' fill='%231EBAE5'/%3E%3Crect x='30' y='21' width='4' height='25' rx='2' fill='%2314B8A6'/%3E%3Crect x='36.5' y='26' width='4' height='20' rx='2' fill='%230EA5E9'/%3E%3Crect x='43' y='18' width='4' height='28' rx='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body>
+  <!-- STICKY NAVIGATION -->
+  <header class="nav-wrap" role="banner">
+    <div class="container nav-inner">
+      <a href="/landing" class="brand" aria-label="WODA 4.0 Startseite">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="var(--cerulean)" stroke-width="2.5" stroke-dasharray="64 44" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="17" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-dasharray="32 76" stroke-dashoffset="-70" stroke-linecap="round" />
+          <rect x="10.5" y="21" width="2.6" height="7.5" rx="1.3" fill="var(--cerulean)" />
+          <rect x="14.6" y="17.5" width="2.6" height="11" rx="1.3" fill="var(--cerulean-soft)" />
+          <rect x="18.7" y="12.5" width="2.6" height="16" rx="1.3" fill="var(--teal)" />
+          <rect x="22.8" y="15.5" width="2.6" height="13" rx="1.3" fill="var(--cerulean)" />
+          <rect x="26.9" y="10.5" width="2.6" height="18" rx="1.3" fill="var(--cerulean-hi)" />
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-name">WODA <strong>4.0</strong></span>
+          <span class="brand-sub">ONCE 4.0 Web4</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#architektur" data-i18n="nav.arch">Architektur</a>
+        <a href="#omni-mind" data-i18n="nav.ai">Omni-Mind</a>
+        <a href="#vergleich" data-i18n="nav.compare">Vergleich</a>
+        <a href="#templates" data-i18n="nav.templates">Workspaces</a>
+        <a href="/standard" data-i18n="nav.standard">Open Standard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-lang" class="btn-subtle" type="button" title="Sprache wechseln / Switch language">EN</button>
+        <button id="btn-theme" class="btn-icon" type="button" aria-label="Theme wechseln" title="Obsidian Slate / Cerulean Studio">
+          <svg class="icon-sm theme-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2m0 11v2M2.5 10h2m11 0h2m-12.3-5.3 1.4 1.4m6.8 6.8 1.4 1.4m0-9.6-1.4 1.4m-6.8 6.8-1.4 1.4" stroke-linecap="round"/></svg>
+          <svg class="icon-sm theme-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4Z" stroke-linejoin="round"/></svg>
+        </button>
+        <a href="/" class="btn-primary" id="nav-cta" data-i18n="nav.cta">IDE starten →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">AYA://WODAONCE.WEB.APP • AYA°DID • ONCE 4.0</p>
+          <h1 data-i18n="hero.title">Die Web4 IDE für autonome Systeme und Super-Intelligenz.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Entwickle interoperable Web-Objekte (UCP), steuere reaktive Peer-to-Peer-Topologien im visuellen ONCE-Objektgraphen und lass den 4-fach parallelen Omni-Mind Cognitive Council Code live synthetisieren, prüfen und ausführen — direkt im Browser.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="/" class="btn-primary btn-lg" id="hero-open-ide" data-i18n="hero.ctaPrimary">WODA 4.0 IDE öffnen →</a>
+            <a href="/?mode=aya" class="btn-outline btn-lg" id="hero-open-aya" data-i18n="hero.ctaSecondary">aya:// &amp; AYA°DID Protokoll</a>
+          </div>
+
+          <dl class="hero-metrics" aria-label="Kernkennzahlen">
+            <div>
+              <dt data-i18n="hero.m1Label">Cognitive Council</dt>
+              <dd>4× Parallel</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.m2Label">Startzeit im Browser</dt>
+              <dd>&lt; 120 ms</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.m3Label">Abhängigkeiten</dt>
+              <dd>Zero-Install</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- INTERACTIVE LIVE SHOWCASE -->
+        <div class="showcase-shell" id="live-showcase" aria-label="Interaktive WODA 4.0 Vorschau">
+          <div class="showcase-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="showcase-tabs" role="tablist">
+              <button class="sc-tab active" data-sc="graph" type="button" role="tab" aria-selected="true" data-i18n="sc.tabGraph">ONCE Graph</button>
+              <button class="sc-tab" data-sc="council" type="button" role="tab" aria-selected="false" data-i18n="sc.tabCouncil">Omni-Mind 4×</button>
+              <button class="sc-tab" data-sc="ucp" type="button" role="tab" aria-selected="false" data-i18n="sc.tabUcp">UCP Manifest</button>
+            </div>
+            <button id="sc-pulse-btn" class="sc-action" type="button" data-i18n="sc.pulseBtn">Pulse senden</button>
+          </div>
+
+          <!-- Panel 1: Interactive ONCE Graph -->
+          <div class="sc-panel active" data-sc-panel="graph">
+            <svg id="hero-once-svg" class="hero-svg" viewBox="0 0 540 320" aria-label="Interaktiver ONCE 4.0 Objektgraph"></svg>
+            <div class="sc-statusbar">
+              <span id="sc-graph-status" class="status-live">ONCE 4.0 Bus aktiv • 5 UCP-Objekte verbunden</span>
+              <a href="/?mode=graph" class="sc-open-link" data-i18n="sc.openFull">Im Vollbild öffnen →</a>
+            </div>
+          </div>
+
+          <!-- Panel 2: Interactive Omni-Mind Council Simulation -->
+          <div class="sc-panel" data-sc-panel="council">
+            <div class="sc-council-body">
+              <div class="sc-prompt-bar">
+                <span class="sc-prompt-label">PROMPT</span>
+                <span id="sc-prompt-text">Erstelle ein C²-Energie-Monitoring mit reaktiven ONCE-Knoten.</span>
+              </div>
+              <div class="sc-agents" id="sc-agents-list">
+                <div class="sc-agent"><span class="sc-role">architect</span><p>Modelliert <code>EcologyLedger.ucp.json</code> + reaktive Bus-Contracts.</p></div>
+                <div class="sc-agent"><span class="sc-role">synthesizer</span><p>Generiert vollständiges HTML5, CSS-Tokens &amp; <code>MeshKernel.js</code>.</p></div>
+                <div class="sc-agent"><span class="sc-role">verifier</span><p>Statische AST-Syntaxprüfung bestanden — Integritätswert <strong>100/100</strong>.</p></div>
+                <div class="sc-agent"><span class="sc-role">metamodeler</span><p>Prüft Web4-Interoperabilität, Barrierefreiheit &amp; Hot-Reload.</p></div>
+              </div>
+              <div class="sc-applied">
+                <span>4 Dateien live synchronisiert (index.html, styles.css, app.js, EcologyLedger.ucp.json)</span>
+                <span class="sc-badge-ok">Applied ✓</span>
+              </div>
+            </div>
+            <div class="sc-statusbar">
+              <span class="status-live">Native 4.0 + Gemini / Claude / OpenAI / Grok Bridge</span>
+              <a href="/" class="sc-open-link" data-i18n="sc.tryNow">Jetzt testen →</a>
+            </div>
+          </div>
+
+          <!-- Panel 3: UCP Manifest Code -->
+          <div class="sc-panel" data-sc-panel="ucp">
+            <pre class="sc-code"><code><span class="c-com">// MeshGateway.ucp.json — Selbstbeschreibendes Web4-Objekt</span>
+{
+  <span class="c-key">"id"</span>: <span class="c-str">"com.ceruleanCircle.WODA.MeshGateway"</span>,
+  <span class="c-key">"version"</span>: <span class="c-str">"4.0.0"</span>,
+  <span class="c-key">"type"</span>: <span class="c-str">"UCPServiceObject"</span>,
+  <span class="c-key">"emits"</span>: [<span class="c-str">"mesh:pulse"</span>, <span class="c-str">"mesh:node-spawned"</span>],
+  <span class="c-key">"binds"</span>: [<span class="c-str">"MeshKernel.js"</span>, <span class="c-str">"app.js"</span>],
+  <span class="c-key">"properties"</span>: {
+    <span class="c-key">"protocol"</span>: <span class="c-str">"ONCE-P2P/4.0"</span>,
+    <span class="c-key">"accentColor"</span>: <span class="c-str">"#0ea5e9"</span>,
+    <span class="c-key">"autoSyncMs"</span>: <span class="c-num">3000</span>
+  }
+}</code></pre>
+            <div class="sc-statusbar">
+              <span class="status-live">Zwei-Wege-Synchronisation mit Property Editor</span>
+              <a href="/" class="sc-open-link" data-i18n="sc.editCode">Code bearbeiten →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CORE ARCHITECTURE PILLARS -->
+    <section class="section" id="architektur">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="arch.eyebrow">ARCHITEKTUR DER NÄCHSTEN GENERATION</p>
+          <h2 data-i18n="arch.title">Gebaut für echte Web4-Objekte — nicht nur für Textdateien.</h2>
+          <p class="section-sub" data-i18n="arch.sub">
+            Während klassische Editoren Codezeilen isoliert betrachten, versteht WODA 4.0 jedes Modul als eigenständiges, kommunizierendes Business-Utility auf dem ONCE-4.0-Superkernel.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-index">01</span>
+            <h3 data-i18n="p1.title">Omni-Mind Cognitive Council</h3>
+            <p data-i18n="p1.body">Vier parallele kognitive Rollen — Architect, Synthesizer, Verifier und Metamodeler — planen, schreiben, auditieren und wenden komplexe Multi-File-Änderungen direkt in deinem Workspace an.</p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index">02</span>
+            <h3 data-i18n="p2.title">Interaktiver ONCE 4.0 Objektgraph</h3>
+            <p data-i18n="p2.body">Visualisiere Datenflüsse, Event-Bus-Signale und UCP-Bindungen live als verschiebbare Topologie. Ein Klick auf jeden Knoten öffnet den Zwei-Wege-Property-Editor mit sofortiger Vorschau.</p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index">03</span>
+            <h3 data-i18n="p3.title">Sandboxed Live-Runtime &amp; Shell</h3>
+            <p data-i18n="p3.body">Desktop-, Tablet- und Mobile-Viewports mit Hot-Reload, integrierter Konsole für ONCE-Events, interaktiver Superkernel-Shell sowie Echtzeit-Syntax- und Integritätsprüfung.</p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-index">04</span>
+            <h3 data-i18n="p4.title">ONCE Forge 4.0 (GitHub &amp; GitLab Ersatz)</h3>
+            <p data-i18n="p4.body">Kryptografischer SHA-256 Objekt-DAG, Live-Branching, semantischer + Zeilen-Diff, Change Requests mit Zero-Wait 4-Agenten-CI-Gate, 1-Klick-Merge und dezentraler P2P-Sync — ganz ohne zentralen Git-Server.</p>
+            <div style="margin-top:12px;"><a href="/?mode=forge" class="tpl-link" data-i18n="p4.link">ONCE Forge 4.0 öffnen →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OMNI-MIND SUPER INTELLIGENCE & COMPARISON -->
+    <section class="section section-alt" id="omni-mind">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="cmp.eyebrow">WARUM WODA 4.0 MEHR ALS EIN CHAT IST</p>
+          <h2 id="vergleich" data-i18n="cmp.title">Direkte Ausführung statt Copy-Paste-Schleifen.</h2>
+          <p class="section-sub" data-i18n="cmp.sub">
+            Klassische KI-Assistenten enden bei einem Codeblock im Chat. WODA Omni-Mind arbeitet direkt im lebendigen Dateisystem, im ONCE-Graphen und in der laufenden Vorschau — lokal oder gekoppelt an dein Lieblings-Frontier-Modell.
+          </p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="tbl.col1">Fähigkeit</th>
+                <th class="col-woda">WODA 4.0 Omni-Mind</th>
+                <th data-i18n="tbl.col3">Klassische KI-Chats (Claude, ChatGPT, Grok, Codex)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="tbl.r1">Paralleler 4-Agenten Cognitive Council</td>
+                <td class="col-woda"><strong data-i18n="tbl.r1w">Architect + Synthesizer + Verifier + Metamodeler</strong></td>
+                <td data-i18n="tbl.r1c">Einzelner linearer Antwort-Stream</td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r2">Direkte Multi-File IDE-Mutation &amp; Hot-Reload</td>
+                <td class="col-woda"><strong data-i18n="tbl.r2w">Automatisches Schreiben + sofortige Live-Ausführung</strong></td>
+                <td data-i18n="tbl.r2c">Manuelles Kopieren oder externe Tool-Kette nötig</td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r3">Visueller Web4 / ONCE Objektgraph</td>
+                <td class="col-woda"><strong data-i18n="tbl.r3w">Live-Topologie, Event-Pulse &amp; Zwei-Wege-Inspektor</strong></td>
+                <td data-i18n="tbl.r3c">Kein nativer Objektgraph</td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r4">Offene Modell-Architektur</td>
+                <td class="col-woda"><strong data-i18n="tbl.r4w">Native 4.0 Engine + Bridge zu Gemini, Claude, OpenAI &amp; Grok</strong></td>
+                <td data-i18n="tbl.r4c">An einzelnen Anbieter gebunden</td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r5">Time-Travel &amp; 1-Klick Deployment-Bundle</td>
+                <td class="col-woda"><strong data-i18n="tbl.r5w">Integrierte Snapshots + Standalone HTML-Export</strong></td>
+                <td data-i18n="tbl.r5c">Keine integrierte Versionierung im Browser</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STARTER WORKSPACES (DEEP-LINKED TO IDE) -->
+    <section class="section" id="templates">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="tpl.eyebrow">FLAGSHIP LIVING ORGANISMS</p>
+          <h2 data-i18n="tpl.title">Menschen &amp; Organisationen bauen als ein Organismus.</h2>
+          <p class="section-sub" data-i18n="tpl.sub">
+            Starte direkt in ein lebendiges Web4-Ökosystem — verbinde Personen, Organisationen und Protokolle per Klick und erlebe jede Änderung live.
+          </p>
+        </div>
+
+        <div class="templates-grid">
+          <article class="tpl-card">
+            <div class="tpl-meta" data-i18n="tpl.m1">WORLD CURRENCY • PEOPLE + ORGS</div>
+            <h3>NECO World Currency Organism</h3>
+            <p data-i18n="tpl.t1">Ökologisch gedeckte Weltwährung: Bürger-Konten, Energie-Kooperativen, Händler und Governance wachsen als ein lebendiger Organismus zusammen.</p>
+            <a href="/?workspace=neco-currency" class="tpl-link" data-i18n="tpl.open">Im Organismus öffnen →</a>
+          </article>
+
+          <article class="tpl-card">
+            <div class="tpl-meta">eIDAS 2.0 • ZERO-KNOWLEDGE</div>
+            <h3>EUDI Wallet Ecosystem</h3>
+            <p data-i18n="tpl.t2">Souveräne europäische Identität: Bürger-Wallet, staatliche Aussteller, Universitäten und Zero-Knowledge-Prüfer (EuroRail) nahtlos verbunden.</p>
+            <a href="/?workspace=eudi-wallet" class="tpl-link" data-i18n="tpl.open">Im Organismus öffnen →</a>
+          </article>
+
+          <article class="tpl-card">
+            <div class="tpl-meta">C² JOULES • SYSTEMIC MODEL</div>
+            <h3>Smart Ecology &amp; C² Metamodel</h3>
+            <p data-i18n="tpl.t3">Interaktiver Simulator für systemische Geschäftsmodelle und biosphärische Energiebilanz mit Echtzeit-Canvas-Kurve.</p>
+            <a href="/?workspace=smart-ecology-sim" class="tpl-link" data-i18n="tpl.open">Im Organismus öffnen →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EVOLUTION FROM WODA 3.1 TO 4.0 -->
+    <section class="section section-alt">
+      <div class="container evolution-grid">
+        <div>
+          <p class="eyebrow" data-i18n="evo.eyebrow">DER QUANTENSPRUNG</p>
+          <h2 data-i18n="evo.title">Von WODA 3.1 zu WODA 4.0 auf ONCE 4.0.</h2>
+          <p class="section-sub" data-i18n="evo.sub">
+            Inspiriert von der ursprünglichen Web4-Vision („Objects in the Browser“) — komplett neu konstruiert für maximale Geschwindigkeit, ästhetische Präzision und KI-gestützte Systementwicklung.
+          </p>
+        </div>
+        <div class="evo-list">
+          <div class="evo-item">
+            <span class="evo-tag">WODA 3.1</span>
+            <p data-i18n="evo.old">Legacy Bootstrap 3, CodeMirror 5, XML-Ladeketten und statische Property-Formulare.</p>
+          </div>
+          <div class="evo-item evo-new">
+            <span class="evo-tag evo-tag-accent">WODA 4.0</span>
+            <p data-i18n="evo.new">Zero-Dependency ES-Modules, Obsidian Slate &amp; Cerulean Studio Design System, interaktiver SVG-Objektgraph, Live-Sandboxed-Runtime und 4-Agenten Omni-Mind Super-Intelligenz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2 data-i18n="cta.title">Bereit für die nächste Generation von Web4?</h2>
+            <p data-i18n="cta.sub">Kein Login-Zwang, keine Installation. Öffne WODA 4.0 sofort im Browser und erlebe Omni-Mind live.</p>
+          </div>
+          <div class="cta-buttons">
+            <a href="/" class="btn-primary btn-lg" id="final-open-ide" data-i18n="cta.btn">Jetzt WODA 4.0 starten →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>WODA 4.0</strong> <span>auf ONCE 4.0 • Web4 Super Intelligence IDE</span>
+      </div>
+      <div class="footer-links">
+        <a href="/" data-i18n="ft.ide">IDE öffnen</a>
+        <a href="/standard" data-i18n="ft.standard">AYA° Open Standard</a>
+        <a href="/?mode=graph" data-i18n="ft.graph">ONCE Objektgraph</a>
+        <a href="/?workspace=smart-ecology-sim" data-i18n="ft.eco">Smart Ecology Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "aya-protocol",
+  "version": "1.0.0",
+  "description": "AYA° (aya:// + AYA°DID + ONCE UCP 4.0 + WODA 4.0 + ONCE Forge) — The Open Quantum-Secure Serverless Web4 Standard uniting people, phones, developers, websites, NECO World Currency, and EUDI Wallet.",
+  "type": "module",
+  "main": "server.js",
+  "homepage": "https://wodaonce.web.app/standard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HPGHuber/aya.git"
+  },
+  "keywords": [
+    "aya",
+    "aya-protocol",
+    "aya-did",
+    "web4",
+    "post-quantum",
+    "did",
+    "ucp",
+    "once",
+    "woda",
+    "neco",
+    "eudi-wallet",
+    "serverless",
+    "decentralized-web"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

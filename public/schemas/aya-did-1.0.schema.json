@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wodaonce.web.app/schemas/aya-did-1.0.schema.json",
+  "title": "AYA°DID 1.0 Quantum-Secure Decentralized Identifier Document",
+  "description": "W3C DID Core compatible specification for self-certifying Post-Quantum Hybrid AYA°DID identities in the serverless Web4 protocol (aya://).",
+  "type": "object",
+  "required": ["@context", "id", "verificationMethod"],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "contains": { "const": "https://www.w3.org/ns/did/v1" },
+      "items": { "type": "string" }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^did:aya:pq1-[a-f0-9]{16,}$",
+      "description": "Self-certifying Post-Quantum AYA°DID identifier."
+    },
+    "alsoKnownAs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "protocol": {
+      "type": "string",
+      "const": "AYA/1.0-Serverless-PQ"
+    },
+    "verificationMethod": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "controller"]
+      }
+    },
+    "authentication": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "keyAgreement": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "service": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  }
+}

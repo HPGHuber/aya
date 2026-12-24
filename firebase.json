@@ -1,0 +1,88 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/upload/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/LANDING",
+        "destination": "/landing",
+        "type": 301
+      },
+      {
+        "source": "/LANDING/",
+        "destination": "/landing",
+        "type": 301
+      },
+      {
+        "source": "/STANDARD",
+        "destination": "/standard",
+        "type": 301
+      },
+      {
+        "source": "/STANDARD/",
+        "destination": "/standard",
+        "type": 301
+      },
+      {
+        "source": "/rfc",
+        "destination": "/standard",
+        "type": 301
+      },
+      {
+        "source": "/spec",
+        "destination": "/standard",
+        "type": 301
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(html|js|css|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/aya-sdk.js",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/javascript; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "source": "/schemas/**",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/schema+json; charset=utf-8"
+          }
+        ]
+      }
+    ]
+  }
+}

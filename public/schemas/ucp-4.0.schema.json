@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wodaonce.web.app/schemas/ucp-4.0.schema.json",
+  "title": "AYA / ONCE UCP 4.0 Living Web4 Object",
+  "description": "Open standard schema for self-describing, interoperable Web4 objects shared seamlessly between People, Organisations, and Core Protocols.",
+  "type": "object",
+  "required": ["id", "version", "type", "title"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Globally namespaced identifier (e.g. org.neco.ReserveCore or person.eudi.CitizenWallet)."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the object contract."
+    },
+    "type": {
+      "type": "string",
+      "description": "Object class (PersonObject, OrganisationObject, CoreProtocol, UCPWidget)."
+    },
+    "actorKind": {
+      "type": "string",
+      "enum": ["person", "org", "core"],
+      "description": "Primary participant role in a co-created living organism."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-friendly display name."
+    },
+    "owner": {
+      "type": "string",
+      "description": "Person, Organisation, or Commons stewarding this object (may include an AYA°DID)."
+    },
+    "emits": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "ONCE 4.0 event topics emitted by this object."
+    },
+    "listens": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "ONCE 4.0 event topics subscribed to by this object."
+    },
+    "binds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Connected sibling UCP objects or executable modules."
+    },
+    "properties": {
+      "type": "object",
+      "description": "Two-way inspectable live properties exposed to users and organisations."
+    }
+  }
+}

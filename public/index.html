@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WODA 4.0 on ONCE 4.0 — Web4 Super Intelligence IDE</title>
+  <meta name="description" content="WODA 4.0 on ONCE 4.0: The next-generation Web4 IDE with live ONCE Object Graph, UCP component architecture, real-time sandbox runtime, and Omni-Mind Cognitive Council." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%230EA5E9' stroke-width='4' stroke-dasharray='110 70'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2314B8A6' stroke-width='4' stroke-dasharray='50 130' stroke-dashoffset='-120'/%3E%3Crect x='17' y='34' width='4' height='12' rx='2' fill='%230EA5E9'/%3E%3Crect x='23.5' y='28' width='4' height='18' rx='2' fill='%231EBAE5'/%3E%3Crect x='30' y='21' width='4' height='25' rx='2' fill='%2314B8A6'/%3E%3Crect x='36.5' y='26' width='4' height='20' rx='2' fill='%230EA5E9'/%3E%3Crect x='43' y='18' width='4' height='28' rx='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/woda.css?v=4.4" />
+</head>
+<body>
+  <div id="woda-app" class="woda-shell" data-layout="organism">
+    <!-- TOP COMMAND BAR -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <a href="/landing" class="brand" id="brand-logo" title="aya://wodaonce.web.app — WODA 4.0 on ONCE 4.0">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" fill="none" stroke="var(--cerulean)" stroke-width="2.5" stroke-dasharray="64 44" stroke-linecap="round" />
+            <circle cx="20" cy="20" r="17" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-dasharray="32 76" stroke-dashoffset="-70" stroke-linecap="round" />
+            <rect x="10.5" y="21" width="2.6" height="7.5" rx="1.3" fill="var(--cerulean)" />
+            <rect x="14.6" y="17.5" width="2.6" height="11" rx="1.3" fill="var(--cerulean-soft)" />
+            <rect x="18.7" y="12.5" width="2.6" height="16" rx="1.3" fill="var(--teal)" />
+            <rect x="22.8" y="15.5" width="2.6" height="13" rx="1.3" fill="var(--cerulean)" />
+            <rect x="26.9" y="10.5" width="2.6" height="18" rx="1.3" fill="var(--cerulean-hi)" />
+          </svg>
+          <div class="brand-copy">
+            <span class="brand-name">WODA <strong>4.0</strong></span>
+            <span class="brand-sub">aya:// • ONCE 4.0</span>
+          </div>
+        </a>
+
+        <div class="divider-v" aria-hidden="true"></div>
+
+        <label class="sr-only" for="workspace-select">Active Living Ecosystem</label>
+        <div class="select-wrap">
+          <select id="workspace-select" class="workspace-select" title="Switch Web4 Ecosystem"></select>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <button id="cmd-palette-trigger" class="omnibar-btn" type="button" title="Open Command Palette (Ctrl/Cmd+K)">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/></svg>
+          <span class="omnibar-text">aya://wodaonce.web.app or ask Omni-Mind…</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+
+        <nav class="mode-switcher" aria-label="Workspace View">
+          <button class="mode-btn active" data-mode="organism" id="mode-organism" type="button">Organism</button>
+          <button class="mode-btn" data-mode="aya" id="mode-aya" type="button">AYA://</button>
+          <button class="mode-btn" data-mode="split" id="mode-split" type="button">Studio</button>
+          <button class="mode-btn" data-mode="forge" id="mode-forge" type="button">Forge</button>
+          <button class="mode-btn" data-mode="preview" id="mode-preview" type="button">Live App</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-run" class="btn btn-primary" type="button" title="Run & Hot-Reload (Ctrl/Cmd+Enter)">
+          <svg class="icon-xs" viewBox="0 0 16 16" fill="currentColor"><path d="M4.2 2.7a.75.75 0 0 1 1.13-.64l8.2 4.95a.75.75 0 0 1 0 1.28l-8.2 4.95a.75.75 0 0 1-1.13-.64V2.7Z"/></svg>
+          <span>Run</span>
+        </button>
+        <button id="btn-export" class="btn btn-ghost" type="button" title="Export Standalone Web4 HTML Bundle">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5v9m0 0l-3.2-3.2M10 12.5l3.2-3.2M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hide-lg">Export</span>
+        </button>
+        <button id="btn-settings" class="btn btn-icon" type="button" title="Omni-Mind Engine & Model Bridge Settings" aria-label="Engine Settings">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h12M4 10h12M4 14h12" stroke-linecap="round"/><circle cx="7.5" cy="6" r="1.8" fill="var(--bg-panel)"/><circle cx="13" cy="10" r="1.8" fill="var(--bg-panel)"/><circle cx="9" cy="14" r="1.8" fill="var(--bg-panel)"/></svg>
+        </button>
+        <button id="btn-theme" class="btn btn-icon" type="button" title="Switch Theme (Obsidian Slate / Cerulean Studio)" aria-label="Toggle Theme">
+          <svg class="icon-sm theme-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2m0 11v2M2.5 10h2m11 0h2m-12.3-5.3 1.4 1.4m6.8 6.8 1.4 1.4m0-9.6-1.4 1.4m-6.8 6.8-1.4 1.4" stroke-linecap="round"/></svg>
+          <svg class="icon-sm theme-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4Z" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-toggle-ai" class="btn btn-ai-toggle active" type="button" title="Toggle Omni-Mind Super Intelligence Panel">
+          <span class="pulse-dot"></span>
+          <span>Omni-Mind</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKBENCH -->
+    <div class="workbench">
+      <!-- LEFT ACTIVITY RAIL -->
+      <aside class="activity-rail" aria-label="IDE Activity Bar">
+        <button class="rail-btn active" data-rail="files" id="rail-files" type="button" title="Files Explorer">
+          <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 5.5A1.5 1.5 0 0 1 5 4h3.5l1.6 1.8H15A1.5 1.5 0 0 1 16.5 7.3v7.2A1.5 1.5 0 0 1 15 16H5a1.5 1.5 0 0 1-1.5-1.5v-9Z"/></svg>
+        </button>
+        <button class="rail-btn" data-rail="forge" id="rail-forge" type="button" title="ONCE Forge 4.0 (Decentralized GitHub/GitLab Replacement)">
+          <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="5" r="2.1"/><circle cx="6" cy="15" r="2.1"/><circle cx="14.5" cy="9" r="2.1"/><path d="M6 7.1v5.8M6 12.9c0-2.4 8.5-1.5 8.5-1.8" stroke-linecap="round"/></svg>
+          <span id="forge-badge" class="rail-badge hidden">0</span>
+        </button>
+        <button class="rail-btn" data-rail="objects" id="rail-objects" type="button" title="ONCE Web4 Objects">
+          <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="4.5" r="2.2"/><circle cx="4.8" cy="14.5" r="2.2"/><circle cx="15.2" cy="14.5" r="2.2"/><path d="M8.8 6.5 5.8 12.4m5.4-5.9 3 5.9M7.2 14.5h5.6"/></svg>
+        </button>
+        <button class="rail-btn" data-rail="store" id="rail-store" type="button" title="Web4 UCP Component Store">
+          <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="3.5" y="11" width="5.5" height="5.5" rx="1.2"/><path d="M13.75 11v5.5M11 13.75h5.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="rail-btn" data-rail="snapshots" id="rail-snapshots" type="button" title="Time-Travel Snapshots">
+          <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 5.5v4.8l3 1.8"/><circle cx="10" cy="10" r="6.5"/></svg>
+        </button>
+        <button class="rail-btn" data-rail="audit" id="rail-audit" type="button" title="Static & Runtime Diagnostics">
+          <svg class="icon-md" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.2 16 6v4.6c0 3.4-2.5 5.6-6 6.7-3.5-1.1-6-3.3-6-6.7V6l6-2.8Z"/><path d="M7.5 10.2 9.3 12l3.4-3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="diag-badge" class="rail-badge hidden">0</span>
+        </button>
+      </aside>
+
+      <!-- COLLAPSIBLE SIDEBAR PANEL -->
+      <aside class="sidebar" id="sidebar-panel" aria-label="Workspace Explorer">
+        <!-- Files View -->
+        <section class="sidebar-view active" data-view="files">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">Explorer</h2>
+            <div class="sidebar-actions">
+              <button id="btn-new-file" class="icon-btn" type="button" title="New File or UCP Component">
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3.2v9.6M3.2 8h9.6" stroke-linecap="round"/></svg>
+              </button>
+              <button id="btn-save-cloud" class="icon-btn" type="button" title="Save Workspace to Server">
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2.5h8.2L13.5 5v8.5H3V2.5Z"/><path d="M5.5 2.5v3.5h5V2.5M5.5 13.5v-4h5v4"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="file-tree" class="file-tree" role="tree" aria-label="Project Files"></div>
+        </section>
+
+        <!-- ONCE Forge Sidebar Quick Control -->
+        <section class="sidebar-view" data-view="forge">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">ONCE Forge 4.0</h2>
+            <button id="btn-open-forge-full" class="btn-mini btn-mini-primary" type="button">Open</button>
+          </div>
+          <div id="forge-sidebar-body" class="file-tree"></div>
+        </section>
+
+        <!-- ONCE Objects View -->
+        <section class="sidebar-view" data-view="objects">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">ONCE 4.0 Objects</h2>
+            <button id="btn-spawn-object-side" class="icon-btn" type="button" title="Spawn New Web4 UCP Object">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3.2v9.6M3.2 8h9.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="sidebar-hint">Live Thinglish / UCP objects mounted on the ONCE peer bus. Select any object to edit its code or inspect live properties.</p>
+          <div id="once-object-list" class="object-list"></div>
+        </section>
+
+        <!-- UCP Component Store -->
+        <section class="sidebar-view" data-view="store">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">UCP Registry</h2>
+          </div>
+          <p class="sidebar-hint">One-click interoperable Web4 components. Installing adds live code and wires directly into ONCE 4.0.</p>
+          <div id="ucp-store-list" class="store-list"></div>
+        </section>
+
+        <!-- Time-Travel Snapshots -->
+        <section class="sidebar-view" data-view="snapshots">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">Time-Travel</h2>
+            <button id="btn-snapshot-side" class="icon-btn" type="button" title="Capture Snapshot">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3.2v9.6M3.2 8h9.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div id="snapshot-list" class="snapshot-list"></div>
+        </section>
+
+        <!-- Diagnostics / Audit -->
+        <section class="sidebar-view" data-view="audit">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">Diagnostics</h2>
+            <button id="btn-run-audit" class="btn-mini" type="button">Audit</button>
+          </div>
+          <div id="audit-score-card" class="audit-score-card"></div>
+          <div id="diagnostics-list" class="diagnostics-list"></div>
+        </section>
+      </aside>
+
+      <!-- CENTER STAGE: EDITOR + GRAPH + FORGE + LIVE PREVIEW + DRAWER -->
+      <main class="center-stage" id="center-stage">
+        <div class="stage-panes" id="stage-panes">
+          <!-- CODE EDITOR PANE -->
+          <section class="pane editor-pane" id="editor-pane" aria-label="Code Editor">
+            <div class="pane-header">
+              <div id="editor-tabs" class="tab-strip" role="tablist"></div>
+              <div class="pane-tools">
+                <button id="btn-find" class="icon-btn" type="button" title="Find in File (Ctrl/Cmd+F)">
+                  <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.6 10.6 14 14" stroke-linecap="round"/></svg>
+                </button>
+                <button id="btn-format" class="icon-btn" type="button" title="Format Document">
+                  <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4h11M2.5 8h7.5M2.5 12h9.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="find-bar" class="find-bar hidden">
+              <input id="find-input" type="text" placeholder="Find in current file…" autocomplete="off" />
+              <span id="find-count" class="find-count">0 matches</span>
+              <button id="find-next" class="btn-mini" type="button">Next</button>
+              <button id="find-close" class="icon-btn" type="button" aria-label="Close find">✕</button>
+            </div>
+
+            <div class="editor-viewport" id="editor-viewport">
+              <div class="line-gutter" id="line-gutter" aria-hidden="true">1</div>
+              <div class="code-surface">
+                <pre class="code-highlight" id="code-highlight" aria-hidden="true"><code id="code-highlight-inner"></code></pre>
+                <textarea id="code-input" class="code-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Source code editor"></textarea>
+              </div>
+            </div>
+
+            <div class="editor-statusbar">
+              <div class="status-group">
+                <span id="status-lang" class="status-chip">JavaScript</span>
+                <span id="status-cursor">Ln 1, Col 1</span>
+                <span id="status-lines">0 lines</span>
+              </div>
+              <div class="status-group">
+                <span id="status-syntax" class="status-ok">Syntax Valid</span>
+                <span>UTF-8</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- LIVING ORGANISM CANVAS PANE (APPLE-CLEAN OBJECT STUDIO) -->
+          <section class="pane organism-pane" id="organism-pane" aria-label="WODA 4.0 Living Organism Canvas">
+            <div class="pane-header organism-header">
+              <div class="pane-title-row">
+                <span class="pane-title">Living Organism</span>
+                <span id="organism-stats" class="meta-pill">0 Person • 0 Org • 0 Core</span>
+              </div>
+              <div id="organism-flows" class="flow-strip"></div>
+            </div>
+
+            <div id="organism-presence" class="presence-bar"></div>
+
+            <div class="organism-stage" id="organism-stage">
+              <svg id="organism-svg" class="organism-svg" aria-label="Interactive Living Web4 Organism"></svg>
+
+              <!-- Floating Apple-Style Frosted Creation Dock -->
+              <div class="organism-dock" role="toolbar" aria-label="Grow the Organism">
+                <button id="dock-add-person" class="dock-btn dock-person" type="button">+ Person</button>
+                <button id="dock-add-org" class="dock-btn dock-org" type="button">+ Organisation</button>
+                <button id="dock-add-core" class="dock-btn dock-core" type="button">+ Protocol</button>
+                <div class="dock-sep" aria-hidden="true"></div>
+                <button id="dock-pulse" class="dock-btn dock-pulse" type="button">Pulse Life</button>
+              </div>
+
+              <!-- Floating Apple-Style Inspector Sheet -->
+              <aside id="organism-inspector" class="apple-sheet hidden" aria-label="Object Inspector Sheet"></aside>
+            </div>
+          </section>
+
+          <!-- AYA° PROTOCOL & AYA°DID STUDIO PANE (QUANTUM-SECURE SERVERLESS WEB) -->
+          <section class="pane aya-pane" id="aya-pane" aria-label="AYA Protocol and AYA°DID Studio">
+            <div class="pane-header">
+              <div class="pane-title-row">
+                <span class="pane-title">AYA° Protocol</span>
+                <span class="meta-pill">Quantum-Secure Serverless Web</span>
+              </div>
+              <div class="pane-tools">
+                <span id="aya-did-pill" class="meta-pill">did:aya:pq1-…</span>
+              </div>
+            </div>
+
+            <div class="aya-address-bar">
+              <form id="aya-uri-form" class="aya-uri-form">
+                <span class="aya-scheme-badge">AYA°PQ</span>
+                <input id="aya-uri-input" type="text" placeholder="aya://wodaonce.web.app/neco-currency" autocomplete="off" />
+                <button class="btn btn-primary" type="submit">Resolve Serverless</button>
+              </form>
+              <div class="aya-presets">
+                <button class="flow-pill" data-aya-preset="aya://wodaonce.web.app" type="button">aya://wodaonce.web.app</button>
+                <button class="flow-pill" data-aya-preset="aya://wodaonce.web.app/neco-currency" type="button">aya://…/neco-currency</button>
+                <button class="flow-pill" data-aya-preset="aya://wodaonce.web.app/eudi-wallet" type="button">aya://…/eudi-wallet</button>
+                <button class="flow-pill" data-aya-preset="aya://wodaonce.web.app/forge" type="button">aya://…/forge</button>
+              </div>
+            </div>
+
+            <div id="aya-studio-body" class="aya-studio-body"></div>
+          </section>
+
+          <!-- ONCE FORGE 4.0 PANE (DECENTRALIZED GITHUB / GITLAB REPLACEMENT) -->
+          <section class="pane forge-pane" id="forge-pane" aria-label="ONCE Forge 4.0 Decentralized Versioning">
+            <div class="pane-header forge-topbar">
+              <div class="pane-title-row">
+                <span class="pane-title">ONCE Forge 4.0</span>
+                <select id="forge-branch-select" class="forge-select" title="Active Branch"></select>
+                <span id="forge-head-pill" class="meta-pill">HEAD • —</span>
+              </div>
+              <div class="pane-tools">
+                <button id="btn-forge-new-branch" class="btn-mini" type="button">+ Branch</button>
+                <button id="btn-forge-sync" class="btn-mini" type="button" title="Sync commits live across browser tabs via ONCE P2P Mesh">P2P Sync</button>
+                <button id="btn-forge-export" class="btn-mini btn-mini-primary" type="button" title="Export sovereign .once-repo.json bundle">Export Repo</button>
+              </div>
+            </div>
+
+            <div class="forge-subnav" role="tablist">
+              <button class="forge-tab active" data-ftab="changes" type="button">Changes &amp; Diff <span id="forge-dirty-count" class="tab-count">0</span></button>
+              <button class="forge-tab" data-ftab="dag" type="button">Cryptographic DAG</button>
+              <button class="forge-tab" data-ftab="crs" type="button">Change Requests <span id="forge-cr-count" class="tab-count">0</span></button>
+              <button class="forge-tab" data-ftab="p2p" type="button">P2P &amp; Sovereign</button>
+            </div>
+
+            <div id="forge-content" class="forge-content"></div>
+          </section>
+
+          <!-- LIVE SANDBOXED PREVIEW PANE -->
+          <section class="pane preview-pane" id="preview-pane" aria-label="Live Web4 Preview">
+            <div class="pane-header">
+              <div class="pane-title-row">
+                <span class="live-indicator" title="Live Hot-Reload Active"></span>
+                <span class="pane-title">Live App</span>
+                <span id="preview-url" class="url-pill">once://workspace/index.html</span>
+              </div>
+              <div class="pane-tools">
+                <div class="device-group" role="group" aria-label="Viewport size">
+                  <button class="device-btn active" data-device="desktop" type="button" title="Desktop">Desktop</button>
+                  <button class="device-btn" data-device="tablet" type="button" title="Tablet 768px">Tablet</button>
+                  <button class="device-btn" data-device="mobile" type="button" title="Mobile 390px">Mobile</button>
+                </div>
+                <button id="btn-reload-preview" class="icon-btn" type="button" title="Reload Runtime">
+                  <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8a5 5 0 1 1-1.4-3.5M13 3.2v2.7h-2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button id="btn-popout-preview" class="icon-btn" type="button" title="Open in New Tab">
+                  <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 3h3.5v3.5M13 3 7.5 8.5M12 9.5V13H3V4h3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="preview-canvas" id="preview-canvas" data-device="desktop">
+              <iframe id="preview-frame" class="preview-frame" title="WODA 4.0 Live Preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+            </div>
+          </section>
+        </div>
+
+        <!-- BOTTOM DRAWER: CONSOLE / TERMINAL / PROPERTY EDITOR -->
+        <section class="bottom-drawer collapsed" id="bottom-drawer" aria-label="Runtime Console and Property Editor">
+          <div class="drawer-header">
+            <div class="drawer-tabs" role="tablist">
+              <button class="drawer-tab active" data-drawer="console" type="button">Console <span id="console-count" class="tab-count">0</span></button>
+              <button class="drawer-tab" data-drawer="terminal" type="button">Superkernel Shell</button>
+              <button class="drawer-tab" data-drawer="properties" type="button">Property Editor</button>
+            </div>
+            <div class="drawer-actions">
+              <button id="btn-clear-console" class="btn-mini" type="button">Clear</button>
+              <button id="btn-toggle-drawer" class="icon-btn" type="button" title="Collapse/Expand Drawer">▾</button>
+            </div>
+          </div>
+
+          <div class="drawer-body">
+            <!-- Live Console -->
+            <div class="drawer-panel active" data-panel="console">
+              <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+            </div>
+
+            <!-- Interactive Superkernel Terminal -->
+            <div class="drawer-panel" data-panel="terminal">
+              <div id="terminal-output" class="terminal-output"></div>
+              <form id="terminal-form" class="terminal-input-row">
+                <span class="term-prompt">once@woda4:~$</span>
+                <input id="terminal-input" type="text" placeholder="Type help, ls, once status, once emit ping ok, ai audit, snapshot v1…" autocomplete="off" />
+              </form>
+            </div>
+
+            <!-- Two-Way Live Property Editor (Next-Gen DefaultPropertyEditor) -->
+            <div class="drawer-panel" data-panel="properties">
+              <div id="property-editor-grid" class="property-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT PANEL: WODA OMNI-MIND SUPER INTELLIGENCE -->
+      <aside class="ai-panel" id="ai-panel" aria-label="WODA Omni-Mind Super Intelligence">
+        <div class="ai-header">
+          <div class="ai-identity">
+            <h1 class="ai-title">Omni-Mind</h1>
+            <span id="ai-engine-badge" class="engine-badge">Native 4.0</span>
+          </div>
+          <div class="ai-controls">
+            <label class="sr-only" for="ai-mode-select">Intelligence Mode</label>
+            <select id="ai-mode-select" class="ai-mode-select" title="Reasoning Mode">
+              <option value="council">Omni-Council (4x)</option>
+              <option value="architect">Deep Architect</option>
+              <option value="audit">Fix &amp; Audit</option>
+              <option value="explain">Explain &amp; Evolve</option>
+            </select>
+            <button id="btn-ai-clear" class="icon-btn" type="button" title="New Omni-Mind Thread">
+              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3.2v9.6M3.2 8h9.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Cognitive Council Strip -->
+        <div class="council-strip" id="council-strip" aria-label="Parallel Cognitive Council Status">
+          <div class="agent-pill" data-agent="architect"><span class="agent-dot"></span>Architect</div>
+          <div class="agent-pill" data-agent="synthesizer"><span class="agent-dot"></span>Synthesizer</div>
+          <div class="agent-pill" data-agent="verifier"><span class="agent-dot"></span>Verifier</div>
+          <div class="agent-pill" data-agent="metamodeler"><span class="agent-dot"></span>Metamodeler</div>
+        </div>
+
+        <!-- Conversation Feed -->
+        <div id="ai-messages" class="ai-messages" role="log" aria-live="polite"></div>
+
+        <!-- Quick Actions + Composer -->
+        <div class="ai-composer-wrap">
+          <div class="quick-chips" id="quick-chips">
+            <button class="chip" type="button" data-prompt="Add a Partner Organisation node (European Solar Cooperative) connected live into the organism.">+ Partner Org</button>
+            <button class="chip" type="button" data-prompt="Add a verified Citizen Person node with biometric sovereignty wired into the organism.">+ Citizen Node</button>
+            <button class="chip" type="button" data-prompt="Spawn an EUDI Zero-Knowledge Verifier object and wire it live into the ecosystem.">+ EUDI Verifier</button>
+            <button class="chip" type="button" data-prompt="Audit all organism objects and files, verify syntax and security, and optimize.">Audit Organism</button>
+          </div>
+
+          <form id="ai-form" class="ai-composer">
+            <label class="sr-only" for="ai-input">Ask WODA Omni-Mind</label>
+            <textarea id="ai-input" rows="2" placeholder="Describe a Person, Organisation, EUDI credential, or NECO flow to grow the organism…"></textarea>
+            <div class="composer-footer">
+              <label class="auto-apply-toggle" title="Automatically apply generated objects to the living organism">
+                <input id="ai-auto-apply" type="checkbox" checked />
+                <span>Grow live</span>
+              </label>
+              <button id="ai-send-btn" class="btn btn-primary btn-send" type="submit">
+                <span>Synthesize</span>
+                <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10m0 0L9.2 4.2M13 8l-3.8 3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL -->
+  <div id="modal-palette" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="palette-label">
+    <div class="modal-card palette-card">
+      <div class="palette-input-row">
+        <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/></svg>
+        <input id="palette-input" type="text" placeholder="Type a command, object name, ecosystem, or Omni-Mind action…" autocomplete="off" />
+        <span id="palette-label" class="sr-only">Command Palette</span>
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <div id="palette-results" class="palette-results"></div>
+    </div>
+  </div>
+
+  <!-- MODEL BRIDGE SETTINGS MODAL -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card settings-card">
+      <div class="modal-header">
+        <h2 id="settings-title">Omni-Mind Engine &amp; Frontier Bridge</h2>
+        <button class="icon-btn modal-close" data-close="modal-settings" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          WODA Omni-Mind runs out-of-the-box with its built-in <strong>Native 4.0 Superkernel</strong> (zero API key required). You can also bridge Gemini, OpenAI/Codex, Claude, Grok, or any OpenAI-compatible API directly into the 4-agent Cognitive Council. Keys stay in memory only.
+        </p>
+
+        <div class="field">
+          <label for="cfg-provider">Intelligence Provider</label>
+          <select id="cfg-provider">
+            <option value="native">WODA Omni-Mind Native 4.0 (Built-in, Instant)</option>
+            <option value="gemini">Google Gemini (gemini-2.5-flash / pro)</option>
+            <option value="openai">OpenAI / Codex (gpt-4.1 / o4-mini)</option>
+            <option value="anthropic">Anthropic Claude (claude-sonnet-4)</option>
+            <option value="grok">xAI Grok (grok-3)</option>
+            <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+          </select>
+        </div>
+
+        <div id="cfg-external-fields" class="hidden">
+          <div class="field">
+            <label for="cfg-model">Model Identifier</label>
+            <input id="cfg-model" type="text" placeholder="e.g. gemini-2.5-flash, gpt-4.1-mini, claude-sonnet-4-20250514" />
+          </div>
+          <div class="field" id="cfg-endpoint-wrap">
+            <label for="cfg-endpoint">Custom Endpoint URL</label>
+            <input id="cfg-endpoint" type="url" placeholder="https://api.example.com/v1/chat/completions" />
+          </div>
+          <div class="field">
+            <label for="cfg-apikey">Session API Key (memory only)</label>
+            <input id="cfg-apikey" type="password" placeholder="Paste API key for this session…" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost modal-close" data-close="modal-settings" type="button">Cancel</button>
+        <button id="btn-save-settings" class="btn btn-primary" type="button">Apply Engine</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW FILE / UCP OBJECT MODAL -->
+  <div id="modal-new-file" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="newfile-title">
+    <div class="modal-card small-card">
+      <div class="modal-header">
+        <h2 id="newfile-title">Add Living Web4 Object or File</h2>
+        <button class="icon-btn modal-close" data-close="modal-new-file" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="new-file-form">
+        <div class="modal-body">
+          <div class="field">
+            <label for="new-file-name">Name</label>
+            <input id="new-file-name" type="text" placeholder="e.g. SolarCoop or CitizenWallet" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="new-file-kind">Object Kind</label>
+            <select id="new-file-kind">
+              <option value="org">Organisation Object (.ucp.json)</option>
+              <option value="person">Person / Citizen Object (.ucp.json)</option>
+              <option value="ucp">Core Protocol Object (.ucp.json)</option>
+              <option value="js">JavaScript Module (.js)</option>
+              <option value="css">Stylesheet (.css)</option>
+              <option value="html">HTML Document (.html)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost modal-close" data-close="modal-new-file" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add to Organism</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST REGION -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="/js/main.js?v=4.4"></script>
+</body>
+</html>

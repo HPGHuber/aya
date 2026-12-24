@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYA° Global Open Standard (AYA-RFC-0001) — Uniting the Quantum-Secure Serverless Web</title>
+  <meta name="description" content="AYA-RFC-0001: The open, zero-lock-in global standard uniting people, builders, and organisations with aya:// addressing, AYA°DID post-quantum identity, ONCE UCP 4.0 objects, and a 1-tag universal SDK." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%230EA5E9' stroke-width='4' stroke-dasharray='110 70'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2314B8A6' stroke-width='4' stroke-dasharray='50 130' stroke-dashoffset='-120'/%3E%3Crect x='17' y='34' width='4' height='12' rx='2' fill='%230EA5E9'/%3E%3Crect x='23.5' y='28' width='4' height='18' rx='2' fill='%231EBAE5'/%3E%3Crect x='30' y='21' width='4' height='25' rx='2' fill='%2314B8A6'/%3E%3Crect x='36.5' y='26' width='4' height='20' rx='2' fill='%230EA5E9'/%3E%3Crect x='43' y='18' width='4' height='28' rx='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/standard.css" />
+</head>
+<body>
+  <!-- STICKY NAVIGATION -->
+  <header class="nav-wrap" role="banner">
+    <div class="container nav-inner">
+      <a href="/standard" class="brand" aria-label="AYA° Open Standard Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="var(--cerulean)" stroke-width="2.5" stroke-dasharray="64 44" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="17" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-dasharray="32 76" stroke-dashoffset="-70" stroke-linecap="round" />
+          <rect x="10.5" y="21" width="2.6" height="7.5" rx="1.3" fill="var(--cerulean)" />
+          <rect x="14.6" y="17.5" width="2.6" height="11" rx="1.3" fill="var(--cerulean-soft)" />
+          <rect x="18.7" y="12.5" width="2.6" height="16" rx="1.3" fill="var(--teal)" />
+          <rect x="22.8" y="15.5" width="2.6" height="13" rx="1.3" fill="var(--cerulean)" />
+          <rect x="26.9" y="10.5" width="2.6" height="18" rx="1.3" fill="var(--cerulean-hi)" />
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-name">AYA° <strong>Standard</strong></span>
+          <span class="brand-sub">AYA-RFC-0001 • OPEN WEB4</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Standard Navigation">
+        <a href="#quickstart" data-i18n="nav.start">Quickstart</a>
+        <a href="#validator" data-i18n="nav.validator">Validator</a>
+        <a href="#spec" data-i18n="nav.spec">AYA-RFC-0001</a>
+        <a href="#charter" data-i18n="nav.charter">Global Charter</a>
+        <a href="/landing" data-i18n="nav.overview">Overview</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-lang" class="btn-subtle" type="button" title="Switch language (EN / DE)">DE</button>
+        <button id="btn-theme" class="btn-icon" type="button" aria-label="Toggle Theme">
+          <svg class="icon-sm theme-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2m0 11v2M2.5 10h2m11 0h2m-12.3-5.3 1.4 1.4m6.8 6.8 1.4 1.4m0-9.6-1.4 1.4m-6.8 6.8-1.4 1.4" stroke-linecap="round"/></svg>
+          <svg class="icon-sm theme-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4Z" stroke-linejoin="round"/></svg>
+        </button>
+        <a href="/" class="btn-primary" data-i18n="nav.open">Open WODA 4.0 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow" data-i18n="hero.eyebrow">AYA-RFC-0001 • PUBLIC DOMAIN &amp; MIT OPEN STANDARD</p>
+        <h1 data-i18n="hero.title">One simple open standard uniting the Web, its builders, and every human on Earth.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Just as HTML and HTTP united the first Web, <strong>aya://</strong>, <strong>AYA°DID</strong>, and <strong>ONCE UCP 4.0</strong> give every person, developer, and organisation one effortless, quantum-secure, serverless grammar — zero gatekeepers, zero vendor lock-in, adoptable in three lines of code.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#quickstart" class="btn-primary btn-lg" data-i18n="hero.cta1">Start in 10 Seconds ↓</a>
+          <a href="/?mode=aya" class="btn-outline btn-lg" data-i18n="hero.cta2">Open AYA:// Protocol Studio →</a>
+          <a href="/aya-sdk.js" download class="btn-outline btn-lg" data-i18n="hero.cta3">Download aya-sdk.js</a>
+        </div>
+
+        <div class="spec-pills">
+          <a href="/schemas/ucp-4.0.schema.json" target="_blank" rel="noopener" class="spec-pill">ucp-4.0.schema.json ↗</a>
+          <a href="/schemas/aya-did-1.0.schema.json" target="_blank" rel="noopener" class="spec-pill">aya-did-1.0.schema.json ↗</a>
+          <a href="/aya-sdk.js" target="_blank" rel="noopener" class="spec-pill">aya-sdk.js (v1.0.0) ↗</a>
+          <span class="spec-pill pill-ok">NIST FIPS 203/204 Hybrid • W3C DID Core</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-PATH QUICKSTART: FOR EVERYDAY USERS vs. FOR BUILDERS & ORGANISATIONS -->
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="qs.eyebrow">EFFORTLESS ADOPTION FOR EVERYONE</p>
+          <h2 data-i18n="qs.title">As simple as an Apple app for Users. Three lines for Builders.</h2>
+          <p class="section-sub" data-i18n="qs.sub">
+            Switch below to experience both sides of the global standard — running live right now with zero accounts or servers required.
+          </p>
+        </div>
+
+        <div class="dual-grid">
+          <!-- PATH A: FOR PEOPLE & EVERYDAY USERS -->
+          <article class="card card-accent">
+            <div class="card-head">
+              <span class="card-kicker" data-i18n="u.kicker">FOR PEOPLE &amp; CITIZENS</span>
+              <span class="badge-cerulean">1-Click Sovereignty</span>
+            </div>
+            <h3 data-i18n="u.title">Own your quantum-secure AYA°DID in one tap.</h3>
+            <p class="card-desc" data-i18n="u.desc">
+              No password, no central provider, no data broker. Generate your personal <code>AYA°DID</code> directly on your device and use it across EUDI Wallets, NECO World Currency, and any AYA-conformant app.
+            </p>
+
+            <div class="did-display" id="std-user-did">Generating sovereign AYA°DID…</div>
+
+            <div class="card-actions">
+              <button id="btn-std-new-did" class="btn-primary" type="button" data-i18n="u.btnNew">Create Fresh AYA°DID</button>
+              <button id="btn-std-download-did" class="btn-outline" type="button" data-i18n="u.btnDl">Download Identity Card</button>
+            </div>
+
+            <div class="ecosystem-links">
+              <a href="/?workspace=eudi-wallet" data-i18n="u.linkEudi">Use in EUDI Wallet →</a>
+              <a href="/?workspace=neco-currency" data-i18n="u.linkNeco">Use in NECO Currency →</a>
+            </div>
+          </article>
+
+          <!-- PATH B: FOR BUILDERS & ORGANISATIONS -->
+          <article class="card">
+            <div class="card-head">
+              <span class="card-kicker" data-i18n="b.kicker">FOR BUILDERS &amp; ORGANISATIONS</span>
+              <span class="badge-teal">3-Line Drop-In SDK</span>
+            </div>
+            <h3 data-i18n="b.title">Add aya:// &amp; AYA°DID to any website in 10 seconds.</h3>
+            <p class="card-desc" data-i18n="b.desc">
+              Include one open, CORS-enabled script tag — zero build step, zero npm bloat. Works in React, Vue, Next.js, plain HTML, or WODA 4.0.
+            </p>
+
+            <pre class="code-box"><code id="sdk-snippet">&lt;script src="https://wodaonce.web.app/aya-sdk.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const aya = await AYA.init();
+  const org = AYA.defineObject({ actorKind: 'org', title: 'Global Commons' });
+  const proof = await aya.sign('org:join', org);
+  console.log(aya.did, proof.verified); // true ✓
+&lt;/script&gt;</code></pre>
+
+            <div class="card-actions">
+              <button id="btn-run-sdk-demo" class="btn-primary" type="button" data-i18n="b.btnRun">Run Live SDK Now</button>
+              <button id="btn-copy-sdk" class="btn-outline" type="button" data-i18n="b.btnCopy">Copy Snippet</button>
+            </div>
+
+            <div id="sdk-live-output" class="live-output hidden" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE CONFORMANCE VALIDATOR -->
+    <section class="section section-alt" id="validator">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="val.eyebrow">OPEN STANDARD CONFORMANCE ENGINE</p>
+          <h2 data-i18n="val.title">Validate any UCP 4.0 Object or AYA°DID Document live.</h2>
+          <p class="section-sub" data-i18n="val.sub">
+            Verify interoperability against the open JSON schemas and generate an official <code>AYA°4.0 Conformant</code> badge for your project or organisation.
+          </p>
+        </div>
+
+        <div class="validator-grid">
+          <div class="card">
+            <div class="val-toolbar">
+              <div class="val-preset-row">
+                <button class="pill-btn active" data-val-sample="neco" type="button">NECO Reserve Object</button>
+                <button class="pill-btn" data-val-sample="eudi" type="button">EUDI Wallet Object</button>
+                <button class="pill-btn" data-val-sample="did" type="button">Live AYA°DID Document</button>
+              </div>
+              <button id="btn-validate" class="btn-primary" type="button" data-i18n="val.btn">Validate Standard</button>
+            </div>
+            <label class="sr-only" for="val-input">JSON Document to validate</label>
+            <textarea id="val-input" class="val-textarea" rows="13" spellcheck="false"></textarea>
+          </div>
+
+          <div class="card val-result-card">
+            <div class="card-head">
+              <span class="card-kicker">CONFORMANCE REPORT</span>
+              <span id="val-score-badge" class="badge-emerald">100 / 100</span>
+            </div>
+            <div id="val-status-title" class="val-status-title">Ready to verify</div>
+            <div id="val-checks-list" class="val-checks"></div>
+
+            <div class="badge-export-box">
+              <div class="badge-preview" id="val-svg-preview"></div>
+              <button id="btn-copy-badge" class="btn-outline" style="width:100%;" type="button" data-i18n="val.copyBadge">Copy AYA°4.0 Conformant Badge (SVG)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AYA-RFC-0001 SPECIFICATION OVERVIEW -->
+    <section class="section" id="spec">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">AYA-RFC-0001 SPECIFICATION</p>
+          <h2 data-i18n="spec.title">Four small primitives that replace the entire fragmented Web2 stack.</h2>
+          <p class="section-sub" data-i18n="spec.sub">
+            Every layer is intentionally minimal, human-readable JSON, cryptographically verifiable, and freely implementable in JavaScript, Rust, Go, Swift, Kotlin, or Python.
+          </p>
+        </div>
+
+        <div class="rfc-grid">
+          <article class="rfc-card">
+            <span class="rfc-num">RFC §1</span>
+            <h3><code>aya://</code> Addressing</h3>
+            <p data-i18n="spec.s1">Universal URI grammar addressing living ecosystems and self-certifying identities: <code>aya://&lt;authority|did:aya:pq1-...&gt;/&lt;ecosystem&gt;/&lt;object&gt;</code>. Resolves locally via Service Worker &amp; P2P mesh with zero central origin dependency.</p>
+          </article>
+
+          <article class="rfc-card">
+            <span class="rfc-num">RFC §2</span>
+            <h3><code>AYA°DID</code> Quantum Identity</h3>
+            <p data-i18n="spec.s2">W3C DID Core JSON-LD identity pairing live Web Crypto <code>ECDSA P-384 + SHA-512</code> with NIST FIPS 203 (<code>ML-KEM-1024</code>) &amp; FIPS 204 (<code>ML-DSA-87</code>) hybrid post-quantum key profiles — protecting citizens and organisations for decades.</p>
+          </article>
+
+          <article class="rfc-card">
+            <span class="rfc-num">RFC §3</span>
+            <h3><code>UCP 4.0</code> Living Objects</h3>
+            <p data-i18n="spec.s3">Every Person, Organisation, and Protocol publishes a tiny JSON contract declaring <code>actorKind</code>, <code>owner</code>, <code>emits</code>, <code>listens</code>, <code>binds</code>, and two-way <code>properties</code> — enabling instant cross-organisation composability.</p>
+          </article>
+
+          <article class="rfc-card">
+            <span class="rfc-num">RFC §4</span>
+            <h3><code>ONCE Forge</code> Sovereign DAG</h3>
+            <p data-i18n="spec.s4">Content-addressed <code>SHA-256</code> commit graphs signed by <code>AYA°DID</code>, automated multi-agent quality gates, and portable <code>.once-repo.json</code> bundles — liberating builders from centralized Git silos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOBAL UNITING CHARTER -->
+    <section class="section section-alt" id="charter">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="ch.eyebrow">THE GLOBAL UNITING CHARTER</p>
+          <h2 data-i18n="ch.title">Five principles keeping the Web4 commons open forever.</h2>
+        </div>
+
+        <ol class="charter-list">
+          <li><strong data-i18n="ch.1t">Human Sovereignty First.</strong> <span data-i18n="ch.1b">Every person controls their own AYA°DID, credentials, and value — never rented from a tech monopoly.</span></li>
+          <li><strong data-i18n="ch.2t">Quantum-Safe by Default.</strong> <span data-i18n="ch.2b">Hybrid post-quantum cryptography is built into the protocol layer, not bolted on as an enterprise upsell.</span></li>
+          <li><strong data-i18n="ch.3t">Serverless &amp; Offline Resilient.</strong> <span data-i18n="ch.3b">Living ecosystems run directly in the user’s browser and sync peer-to-peer even when central clouds fail.</span></li>
+          <li><strong data-i18n="ch.4t">People &amp; Organisations as Equals.</strong> <span data-i18n="ch.4b">Citizens, cooperatives, startups, universities, and public agencies build side-by-side inside one shared organism.</span></li>
+          <li><strong data-i18n="ch.5t">Open Standard, Zero Lock-In.</strong> <span data-i18n="ch.5b">Every schema, URI rule, and SDK is publicly inspectable and free to implement in any language or platform.</span></li>
+        </ol>
+
+        <div class="cta-banner">
+          <div>
+            <h2 data-i18n="cta.title">Build and grow the Web4 organism together.</h2>
+            <p data-i18n="cta.sub">Launch NECO World Currency, EUDI Wallet, ONCE Forge, or your own ecosystem right inside WODA 4.0.</p>
+          </div>
+          <div class="cta-row">
+            <a href="/" class="btn-primary btn-lg" data-i18n="cta.btn1">Open Living Organism →</a>
+            <a href="/?mode=forge" class="btn-outline btn-lg" data-i18n="cta.btn2">Open ONCE Forge 4.0</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>AYA° Global Open Standard</strong> • AYA-RFC-0001 • <code>aya://wodaonce.web.app</code></div>
+      <div class="footer-links">
+        <a href="/">WODA 4.0 Organism</a>
+        <a href="/?mode=aya">AYA:// Studio</a>
+        <a href="/?mode=forge">ONCE Forge</a>
+        <a href="/landing">Landing</a>
+        <a href="/aya-sdk.js">aya-sdk.js</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/aya-sdk.js"></script>
+  <script src="/js/standard.js"></script>
+</body>
+</html>
