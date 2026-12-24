@@ -133,7 +133,8 @@ export class AyaUIController {
             <button id="btn-aya-rotate" class="btn btn-ghost" type="button">Rotate PQ Keypair</button>
             <button id="btn-aya-copy-doc" class="btn btn-ghost" type="button">Copy DID Document</button>
             <button id="btn-aya-register" class="btn btn-ghost" type="button">Register web+aya://</button>
-            <a href="/browser?uri=aya://woda" class="btn btn-ghost" style="text-decoration:none;">Open AYA° Browser (aya://woda) ↗</a>
+            <a href="/aya?uri=aya://woda" class="btn btn-ghost" style="text-decoration:none;">Open AYA° Browser (aya://woda) ↗</a>
+            <a href="/browser" class="btn btn-ghost" style="text-decoration:none;">AYA Protocol Landing ↗</a>
             <a href="/standard" class="btn btn-ghost" style="text-decoration:none;">Open Standard (AYA-RFC-0001) ↗</a>
           </div>
         </section>

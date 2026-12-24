@@ -15,7 +15,8 @@
 
 | Portal | Live URL | Purpose |
 | :--- | :--- | :--- |
-| **AYA° Browser (Installable PWA • `aya://woda`)** | https://wodaonce.web.app/browser | ICANN-free, dotless Web4 browser resolving `aya://woda`, `aya://neco`, `aya://eudi` & custom names |
+| **AYA PROTOCOL Landing Page** | https://wodaonce.web.app/browser | Overview of ICANN-free `aya://woda`, `aya://neco`, `aya://eudi`, Post-Quantum `AYA°DID` & interactive preview |
+| **AYA° Browser (Installable PWA • `aya://woda`)** | https://wodaonce.web.app/aya | Live ICANN-free, dotless Web4 browser resolving `aya://woda`, `aya://neco`, `aya://eudi` & custom names |
 | **AYA° Global Open Standard (`AYA-RFC-0001`)** | https://wodaonce.web.app/standard | 1-click `AYA°DID`, 3-line SDK runner, live Conformance Validator & Charter |
 | **WODA 4.0 Living Organism IDE** | https://wodaonce.web.app | Apple-clean Web4 IDE where People & Organisations co-create live |
 | **NECO World Currency Organism** | https://wodaonce.web.app/?workspace=neco-currency | Ecological world currency connecting citizens, co-ops, merchants & governance |

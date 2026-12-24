@@ -345,9 +345,12 @@ If no file edits are requested (e.g. a pure question), return an empty "operatio
   }
 });
 
-// Clean routes for AYA° Browser PWA, Global Open Standard, and Landing
-app.get(['/browser', '/aya', '/AYA', '/BROWSER'], (_req, res) => {
+// Clean routes for AYA PROTOCOL Landing (/browser), Live AYA° Browser PWA (/aya), Global Open Standard, and Landing
+app.get(['/browser', '/BROWSER', '/aya-protocol'], (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'browser.html'));
+});
+app.get(['/aya', '/AYA'], (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'aya.html'));
 });
 app.get(['/standard', '/STANDARD', '/rfc', '/spec'], (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'standard.html'));

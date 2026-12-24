@@ -4,10 +4,12 @@
  * ONCE Forge 4.0 SHA-256 DAG, and AYA°DID cryptographic runtime once loaded.
  */
 
-const CACHE_NAME = 'aya-woda4-serverless-v4.6';
+const CACHE_NAME = 'aya-woda4-serverless-v4.7';
 const CORE_ASSETS = [
   '/',
   '/index.html',
+  '/aya',
+  '/aya.html',
   '/browser',
   '/browser.html',
   '/landing',
@@ -25,6 +27,7 @@ const CORE_ASSETS = [
   '/css/landing.css',
   '/css/standard.css',
   '/css/browser.css',
+  '/css/browserLanding.css',
   '/js/main.js?v=4.4',
   '/js/templates.js',
   '/js/highlight.js',
@@ -36,6 +39,7 @@ const CORE_ASSETS = [
   '/js/ayaUI.js',
   '/js/ayaNames.js',
   '/js/browser.js',
+  '/js/browserLanding.js',
   '/js/landing.js',
   '/js/standard.js',
 ];

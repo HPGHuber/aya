@@ -54,13 +54,13 @@
         "type": 301
       },
       {
-        "source": "/aya",
-        "destination": "/browser?uri=aya://woda",
+        "source": "/aya-protocol",
+        "destination": "/browser",
         "type": 301
       },
       {
         "source": "/AYA",
-        "destination": "/browser?uri=aya://woda",
+        "destination": "/aya",
         "type": 301
       }
     ],

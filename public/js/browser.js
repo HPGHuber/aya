@@ -210,7 +210,7 @@ class AyaBrowserApp {
     const registerProto = () => {
       try {
         if (typeof navigator.registerProtocolHandler === 'function') {
-          navigator.registerProtocolHandler('web+aya', `${window.location.origin}/browser?uri=%s`, 'AYA° Browser');
+          navigator.registerProtocolHandler('web+aya', `${window.location.origin}/aya?uri=%s`, 'AYA° Browser');
           this.toast('web+aya:// Handler angefordert — Klicke im Browser-Dialog auf Zulassen ✓');
         } else {
           this.toast('Tipp: Installiere AYA° als PWA auf deinem Gerät für nativen Start.');

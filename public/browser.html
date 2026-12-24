@@ -2,142 +2,362 @@
 <html lang="de" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AYA° Browser — aya://woda • Quantum-Secure ICANN-Free Web4</title>
-  <meta name="description" content="Installable AYA° Browser PWA resolving dotless, ICANN-free domains like aya://woda, aya://neco, and aya://eudi with post-quantum AYA°DID identity." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYA PROTOCOL — Das ICANN-freie Post-Quantum-Internet &amp; AYA° Browser</title>
+  <meta name="description" content="AYA PROTOCOL: Punktlose Domains wie aya://woda, aya://neco und aya://eudi ohne .com, ohne DNS und ohne ICANN — Post-Quantum-sicher mit AYA°DID, serverlos, offline-fähig und als App auf jedem Smartphone &amp; PC installierbar." />
   <meta name="theme-color" content="#0A0E14" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AYA° Browser" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="/icons/aya-icon.svg" />
   <link rel="apple-touch-icon" href="/icons/aya-icon.svg" />
-  <link rel="stylesheet" href="/css/browser.css" />
+  <script>
+    // Preserve deep links from existing ?uri=aya://... bookmarks or protocol handlers
+    if (window.location.search && window.location.search.indexOf('uri=') !== -1) {
+      window.location.replace('/aya' + window.location.search);
+    }
+  </script>
+  <link rel="stylesheet" href="/css/browserLanding.css" />
 </head>
 <body>
-  <div class="browser-shell" id="browser-shell">
-    <!-- TOP TAB STRIP -->
-    <header class="tab-bar" role="banner">
-      <div class="tab-bar-left">
-        <button id="btn-brand-home" class="brand-chip" type="button" title="aya://start">
-          <img src="/icons/aya-icon.svg" alt="" width="20" height="20" />
-          <span>AYA°</span>
-        </button>
-        <div class="tabs-scroll" id="tabs-list" role="tablist" aria-label="Browser Tabs"></div>
-        <button id="btn-new-tab" class="tab-add-btn" type="button" title="New Tab (aya://start)" aria-label="New Tab">+</button>
-      </div>
+  <!-- STICKY HEADER -->
+  <header class="nav-wrap" role="banner">
+    <div class="container nav-inner">
+      <a href="/browser" class="brand" aria-label="AYA PROTOCOL Startseite">
+        <img src="/icons/aya-icon.svg" alt="" width="34" height="34" class="brand-icon" />
+        <div class="brand-copy">
+          <span class="brand-name">AYA° <strong>PROTOCOL</strong></span>
+          <span class="brand-sub">ICANN-FREE • POST-QUANTUM WEB4</span>
+        </div>
+      </a>
 
-      <div class="tab-bar-right">
-        <button id="btn-did-pill" class="did-chip" type="button" title="Your Sovereign AYA°DID">
-          <span class="did-dot"></span>
-          <span id="browser-did-label">did:aya:pq1…</span>
-        </button>
-        <button id="btn-install-pwa" class="chrome-pill chrome-pill-accent" type="button" data-i18n="top.install">Install App</button>
-        <button id="btn-lang" class="chrome-pill" type="button" title="DE / EN">EN</button>
-        <button id="btn-theme" class="chrome-icon-btn" type="button" aria-label="Toggle Theme" title="Obsidian Slate / Cerulean Studio">
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#vorteile" data-i18n="nav.benefits">Vorteile</a>
+        <a href="#vergleich" data-i18n="nav.compare">ICANN vs. AYA°</a>
+        <a href="#domains" data-i18n="nav.domains">aya:// Welten</a>
+        <a href="/standard" data-i18n="nav.standard">Open Standard</a>
+        <a href="https://github.com/HPGHuber/aya" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-lang" class="btn-subtle" type="button" title="Sprache wechseln / Switch language">EN</button>
+        <button id="btn-theme" class="btn-icon" type="button" aria-label="Theme wechseln" title="Obsidian Slate / Cerulean Studio">
           <svg class="icon-sm theme-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2m0 11v2M2.5 10h2m11 0h2m-12.3-5.3 1.4 1.4m6.8 6.8 1.4 1.4m0-9.6-1.4 1.4m-6.8 6.8-1.4 1.4" stroke-linecap="round"/></svg>
           <svg class="icon-sm theme-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4Z" stroke-linejoin="round"/></svg>
         </button>
-      </div>
-    </header>
-
-    <!-- NAVIGATION & AYA:// OMNIBAR -->
-    <div class="nav-toolbar">
-      <div class="nav-controls">
-        <button id="btn-back" class="nav-btn" type="button" title="Back" aria-label="Back">←</button>
-        <button id="btn-forward" class="nav-btn" type="button" title="Forward" aria-label="Forward">→</button>
-        <button id="btn-reload" class="nav-btn" type="button" title="Reload" aria-label="Reload">↻</button>
-        <button id="btn-home" class="nav-btn" type="button" title="aya://start" aria-label="Start Page">⌂</button>
-      </div>
-
-      <form id="omnibar-form" class="omnibar-wrap" autocomplete="off">
-        <button id="btn-trust-shield" class="trust-pill" type="button" aria-expanded="false" title="Inspect Post-Quantum & ICANN-Free Resolution">
-          <span class="trust-dot"></span>
-          <span id="trust-pill-text">PQ • NO ICANN</span>
-        </button>
-
-        <input
-          id="aya-omnibar"
-          class="omnibar-input"
-          type="text"
-          spellcheck="false"
-          autocomplete="off"
-          placeholder="aya://woda, aya://neco, aya://eudi oder eigenen Namen ohne Punkt…"
-          aria-label="AYA Protocol Address Bar"
-          list="aya-suggestions"
-        />
-        <datalist id="aya-suggestions"></datalist>
-
-        <button class="omnibar-go" type="submit" data-i18n="nav.go">Öffnen</button>
-      </form>
-
-      <div class="nav-right-actions">
-        <button id="btn-open-names" class="chrome-pill chrome-pill-teal" type="button" data-i18n="nav.claim">+ aya:// Name</button>
-        <button id="btn-register-proto" class="chrome-pill hide-sm" type="button" data-i18n="nav.proto">web+aya://</button>
-      </div>
-
-      <!-- CRYPTOGRAPHIC TRUST & RESOLUTION INSPECTOR POPOVER -->
-      <div id="trust-popover" class="trust-popover hidden" role="dialog" aria-label="AYA° Trust Inspector">
-        <div class="tp-head">
-          <span class="tp-kicker">AYA° NAME SYSTEM (ANS 1.0)</span>
-          <span class="tp-badge" id="tp-badge">0 DNS • 0 ICANN • PQ VERIFIED</span>
-        </div>
-        <div class="tp-uri" id="tp-uri">aya://woda</div>
-        <dl class="tp-grid">
-          <div><dt>Owner AYA°DID</dt><dd id="tp-owner">—</dd></div>
-          <div><dt>Integrity Root</dt><dd id="tp-hash">—</dd></div>
-          <div><dt>Crypto Suite</dt><dd id="tp-algo">ML-DSA-87 + ECDSA-P384 + SHA-512</dd></div>
-          <div><dt>Resolution</dt><dd id="tp-time">0.4 ms • Serverless Local Root</dd></div>
-        </dl>
+        <a href="/aya?uri=aya://woda" class="btn-primary" data-i18n="nav.launch">aya://woda starten →</a>
       </div>
     </div>
+  </header>
 
-    <!-- BOOKMARKS / FAVORITES STRIP -->
-    <nav class="bookmarks-bar" id="bookmarks-bar" aria-label="AYA Root Bookmarks"></nav>
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">AYA PROTOCOL • ANS 1.0 • OHNE PUNKT • OHNE TLD • OHNE ICANN</p>
+          <h1 data-i18n="hero.title">Ein neues Internet — ohne Punkt, ohne ICANN und quantensicher ab Werk.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Mit <strong>AYA PROTOCOL</strong> und dem installierbaren <strong>AYA° Browser</strong> erreichst du <code>aya://woda</code>, <code>aya://neco</code> und <code>aya://eudi</code> direkt ohne <code>.com</code>, ohne DNS-Server und ohne Zertifikatsstellen — geschützt durch Post-Quantum <strong>AYA°DID</strong> auf jedem Smartphone und Computer.
+          </p>
 
-    <!-- MAIN VIEWPORT -->
-    <main class="browser-viewport" id="browser-viewport">
-      <!-- Persistent Iframe Stack for Live Ecosystems -->
-      <div id="iframe-stack" class="iframe-stack"></div>
-      <!-- Native Serverless Views (aya://start, aya://names, unclaimed, custom serverless pages, DID profile) -->
-      <div id="native-view" class="native-view hidden"></div>
-    </main>
-  </div>
+          <div class="hero-cta-row">
+            <a href="/aya?uri=aya://woda" class="btn-primary btn-lg" id="cta-open-browser" data-i18n="hero.cta1">AYA° Browser öffnen (aya://woda) →</a>
+            <a href="/aya?uri=aya://names" class="btn-outline btn-lg" id="cta-claim-name" data-i18n="hero.cta2">Eigene aya:// Domain sichern</a>
+          </div>
 
-  <!-- INSTALL / PROTOCOL MODAL -->
-  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="install-modal-title" data-i18n="inst.title">AYA° Browser installieren</h2>
-        <button id="btn-close-install" class="nav-btn" type="button" aria-label="Close">✕</button>
+          <dl class="hero-metrics" aria-label="Kernvorteile">
+            <div>
+              <dt data-i18n="hero.m1">DNS &amp; ICANN</dt>
+              <dd>0</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.m2">Auflösung lokal</dt>
+              <dd>&lt; 1 ms</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.m3">Kryptografie</dt>
+              <dd>PQ-Hybrid</dd>
+            </div>
+            <div>
+              <dt data-i18n="hero.m4">Domain-Gebühr</dt>
+              <dd>0 €</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- INTERACTIVE MINI AYA° BROWSER PREVIEW -->
+        <div class="preview-shell" aria-label="Interaktive AYA° Browser Vorschau">
+          <div class="preview-tabbar">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="preview-tabs" id="demo-tabs">
+              <button class="p-tab active" type="button" data-demo-uri="aya://woda">aya://woda</button>
+              <button class="p-tab" type="button" data-demo-uri="aya://neco">aya://neco</button>
+              <button class="p-tab" type="button" data-demo-uri="aya://eudi">aya://eudi</button>
+              <button class="p-tab" type="button" data-demo-uri="aya://forge">aya://forge</button>
+            </div>
+          </div>
+
+          <form class="preview-omnibar" id="demo-omnibar-form" autocomplete="off">
+            <span class="pq-shield" id="demo-shield">● PQ • 0 ICANN</span>
+            <input id="demo-uri-input" type="text" value="aya://woda" spellcheck="false" aria-label="Test aya:// URI" />
+            <button type="submit" class="omni-btn" data-i18n="demo.resolve">Auflösen</button>
+          </form>
+
+          <div class="preview-body">
+            <div class="preview-status-row">
+              <span class="status-ok" id="demo-badge">0 DNS • 0 ICANN • PQ VERIFIED</span>
+              <span class="status-ms" id="demo-ms">0.4 ms • Serverless Local Root</span>
+            </div>
+
+            <h2 id="demo-title">WODA 4.0 Living Organism</h2>
+            <p id="demo-desc">Web4 Super Intelligence IDE &amp; Living Organism Studio auf ONCE 4.0 — Menschen &amp; Organisationen bauen nahtlos Seite an Seite.</p>
+
+            <div class="proof-grid">
+              <div class="proof-item">
+                <span>Owner AYA°DID</span>
+                <code id="demo-owner">did:aya:pq1-woda40genesis00000000000001</code>
+              </div>
+              <div class="proof-item">
+                <span>SHA-512 Integrity Root</span>
+                <code id="demo-hash">sha512-woda40once40a8f1c9e72b03d4459c1…</code>
+              </div>
+              <div class="proof-item">
+                <span>Post-Quantum Suite</span>
+                <code>ML-KEM-1024 + ML-DSA-87 + ECDSA-P384</code>
+              </div>
+              <div class="proof-item">
+                <span>Deine Geräte-AYA°DID</span>
+                <code id="demo-user-did">Wird lokal erzeugt…</code>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <span class="preview-hint" data-i18n="demo.hint">Tipp: Tippe oben jeden freien Namen ein (z. B. <code>berlin</code> oder <code>solar</code>)</span>
+              <a id="demo-open-real" href="/aya?uri=aya://woda" class="btn-primary btn-sm" data-i18n="demo.open">Live im AYA° Browser öffnen →</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="modal-desc" data-i18n="inst.desc">
-        Installiere den AYA° Browser als eigenständige App auf deinem Smartphone oder Computer — inklusive Offline-Modus und direktem Start auf <code>aya://woda</code> ohne ICANN.
-      </p>
-      <div class="install-steps">
-        <div class="install-step">
-          <strong>Desktop (Chrome / Edge / Brave)</strong>
-          <p data-i18n="inst.desktop">Klicke unten auf „Jetzt installieren“ (oder auf das Install-Symbol in der Adresszeile) — danach startet AYA° im eigenen Fenster mit <code>web+aya://</code> Unterstützung.</p>
+    </section>
+
+    <!-- 6 CORE ADVANTAGES -->
+    <section class="section section-alt" id="vorteile">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="ben.eyebrow">SECHS GRÜNDE FÜR DAS NEUE INTERNET</p>
+          <h2 data-i18n="ben.title">Alles, was dem alten Web fehlte — direkt im Protokoll vereint.</h2>
+          <p class="section-sub" data-i18n="ben.sub">
+            Kein Flickwerk aus DNS, Passwörtern, Domain-Miete und Cloud-Abhängigkeit. AYA PROTOCOL löst Adressierung, Identität, Vertrauen und Ausführung in einer einzigen sauberen Architektur.
+          </p>
         </div>
-        <div class="install-step">
-          <strong>iPhone &amp; iPad (Safari)</strong>
-          <p data-i18n="inst.ios">Tippe auf <em>Teilen</em> → <em>Zum Home-Bildschirm</em>. AYA° erscheint sofort wie eine native Apple-App auf deinem Homescreen.</p>
-        </div>
-        <div class="install-step">
-          <strong>Android (Chrome)</strong>
-          <p data-i18n="inst.android">Tippe auf <em>Menü (⋮)</em> → <em>App installieren</em>. Alle <code>aya://</code>-Räume funktionieren danach sogar offline.</p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3 data-i18n="b1.t">Ohne Punkt. Ohne TLD. Ohne ICANN.</h3>
+            <p data-i18n="b1.b">Adressen wie <code>aya://woda</code>, <code>aya://neco</code> oder <code>aya://eudi</code> brauchen weder <code>.com</code> noch <code>.de</code>. Namen sind kryptografische ANS-1.0-Records — keine Mietobjekte zentraler Registrare.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3 data-i18n="b2.t">Post-Quantum-sicher mit AYA°DID</h3>
+            <p data-i18n="b2.b">Jeder Mensch und jede Organisation besitzt eine souveräne <code>did:aya:pq1-…</code> Identität mit Hybrid-Schutz aus <code>ML-KEM-1024</code>, <code>ML-DSA-87</code>, <code>ECDSA P-384</code> und <code>SHA-512</code> — Schlüssel verlassen niemals dein Gerät.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3 data-i18n="b3.t">0 DNS · 0 CA · 0 zentrale Server</h3>
+            <p data-i18n="b3.b">Kein DNS-Spoofing, keine ablaufenden SSL-Zertifikate, kein Server-Ausfall. Auflösung erfolgt lokal in unter 1 ms über den Offline-Service-Worker und P2P-Synchronisation.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">04</span>
+            <h3 data-i18n="b4.t">Installierbar wie eine Apple-App</h3>
+            <p data-i18n="b4.b">Der AYA° Browser läuft als native PWA auf iPhone, Android, Mac, Windows und Linux — mit Multi-Tabs, Trust-Inspector, Offline-Modus und direktem <code>web+aya://</code> Protokoll-Handler.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">05</span>
+            <h3 data-i18n="b5.t">Eigene aya:// Domain in 3 Sekunden</h3>
+            <p data-i18n="b5.b">Registriere jeden freien punktlosen Namen (z. B. <code>aya://solar</code> oder <code>aya://muenchen</code>) für 0 € direkt mit deiner <code>AYA°DID</code>, starte sofort eine serverlose Seite und exportiere den signierten Record.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">06</span>
+            <h3 data-i18n="b6.t">Offener Weltstandard für Devs &amp; KIs</h3>
+            <p data-i18n="b6.b">MIT-lizenziert auf <code>github.com/HPGHuber/aya</code>, 1-Tag-SDK (<code>aya-sdk.js</code>), offene JSON-Schemas und <code>llms.txt</code> — damit jede Website und jede KI weltweit den Standard sofort nutzen kann.</p>
+          </article>
         </div>
       </div>
-      <div class="modal-actions">
-        <button id="btn-trigger-install" class="btn-primary hidden" type="button" data-i18n="inst.now">Jetzt als App installieren</button>
-        <button id="btn-modal-register-proto" class="btn-outline" type="button" data-i18n="inst.proto">web+aya:// im Browser registrieren</button>
+    </section>
+
+    <!-- COMPARISON TABLE: CLASSIC ICANN WEB vs AYA PROTOCOL -->
+    <section class="section" id="vergleich">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="cmp.eyebrow">DER PARADIGMENWECHSEL</p>
+          <h2 data-i18n="cmp.title">Klassisches ICANN-Internet vs. AYA PROTOCOL.</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th data-i18n="tbl.c1">Ebene</th>
+                <th data-i18n="tbl.c2">Klassisches Web (HTTPS + DNS + ICANN)</th>
+                <th class="col-aya">AYA PROTOCOL (aya:// + AYA°DID + ANS 1.0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="tbl.r1">Domain-Format</td>
+                <td data-i18n="tbl.r1a"><code>https://beispiel.com</code> (Punkt + TLD-Zwang)</td>
+                <td class="col-aya"><strong data-i18n="tbl.r1b"><code>aya://woda</code>, <code>aya://neco</code>, <code>aya://eudi</code> (punktlos)</strong></td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r2">Eigentum &amp; Kosten</td>
+                <td data-i18n="tbl.r2a">Jährliche Miete bei ICANN-Registraren, kündbar</td>
+                <td class="col-aya"><strong data-i18n="tbl.r2b">Kryptografisches Eigentum über deine AYA°DID (0 €)</strong></td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r3">Vertrauen &amp; Sicherheit</td>
+                <td data-i18n="tbl.r3a">Zentrale Certificate Authorities (CA) &amp; klassisches RSA/ECDSA</td>
+                <td class="col-aya"><strong data-i18n="tbl.r3b">Selbstzertifizierend • Post-Quantum Hybrid (FIPS 203/204 + SHA-512)</strong></td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r4">Verfügbarkeit</td>
+                <td data-i18n="tbl.r4a">Fällt aus bei Server-, Cloud- oder DNS-Störung</td>
+                <td class="col-aya"><strong data-i18n="tbl.r4b">Serverless Offline Service Worker + P2P Mesh (&lt; 1 ms)</strong></td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl.r5">Identität &amp; Finanzen</td>
+                <td data-i18n="tbl.r5a">Hunderte Passwörter, Tracking &amp; abgeschottete Zahlsysteme</td>
+                <td class="col-aya"><strong data-i18n="tbl.r5b">Nativ vereint mit EUDI Wallet &amp; NECO Weltwährung</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE GENESIS DOMAINS -->
+    <section class="section section-alt" id="domains">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="dom.eyebrow">SOFORT ERLEBBAR IM AYA° BROWSER</p>
+          <h2 data-i18n="dom.title">Die ersten punktlosen Genesis-Domains — mit einem Klick live.</h2>
+        </div>
+
+        <div class="domain-grid">
+          <a class="domain-card" href="/aya?uri=aya://woda">
+            <div class="domain-top"><span class="domain-uri">aya://woda</span><span class="domain-tag">Web4 OS &amp; IDE</span></div>
+            <h3>WODA 4.0 Living Organism</h3>
+            <p data-i18n="d.woda">Menschen &amp; Organisationen entwickeln gemeinsam in einem lebendigen Web4-Organismus mit 4-Agenten Omni-Mind.</p>
+          </a>
+
+          <a class="domain-card" href="/aya?uri=aya://neco">
+            <div class="domain-top"><span class="domain-uri">aya://neco</span><span class="domain-tag">World Currency</span></div>
+            <h3>NECO World Currency</h3>
+            <p data-i18n="d.neco">Ökologisch gedeckte Weltwährung für Bürger, Energie-Genossenschaften, Händler und transparente Governance.</p>
+          </a>
+
+          <a class="domain-card" href="/aya?uri=aya://eudi">
+            <div class="domain-top"><span class="domain-uri">aya://eudi</span><span class="domain-tag">Sovereign ID</span></div>
+            <h3>EUDI Wallet Ecosystem</h3>
+            <p data-i18n="d.eudi">Souveräne europäische Identität mit Zero-Knowledge-Nachweisen und Post-Quantum AYA°DID-Bindung.</p>
+          </a>
+
+          <a class="domain-card" href="/aya?uri=aya://forge">
+            <div class="domain-top"><span class="domain-uri">aya://forge</span><span class="domain-tag">Code DAG</span></div>
+            <h3>ONCE Forge 4.0</h3>
+            <p data-i18n="d.forge">Dezentraler GitHub- &amp; GitLab-Ersatz mit SHA-256 Objekt-DAG, 4-Agenten-CI-Gate und P2P-Sync.</p>
+          </a>
+
+          <a class="domain-card" href="/aya?uri=aya://standard">
+            <div class="domain-top"><span class="domain-uri">aya://standard</span><span class="domain-tag">AYA-RFC-0001</span></div>
+            <h3>Global Open Standard</h3>
+            <p data-i18n="d.std">Offene Spezifikation, 3-Zeilen-SDK, JSON-Schemas, Live-Validator und Global Uniting Charter.</p>
+          </a>
+
+          <a class="domain-card domain-card-accent" href="/aya?uri=aya://names">
+            <div class="domain-top"><span class="domain-uri">aya://names</span><span class="domain-tag">0 € • Claim</span></div>
+            <h3 data-i18n="d.namesTitle">Deinen eigenen Namen sichern</h3>
+            <p data-i18n="d.names">Signiere deinen eigenen punktlosen Namen (z. B. <code>aya://solar</code>) sofort mit deiner AYA°DID — kostenlos &amp; ohne ICANN.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR PEOPLE & FOR BUILDERS / AI -->
+    <section class="section" id="starten">
+      <div class="container dual-grid">
+        <article class="panel">
+          <span class="panel-kicker" data-i18n="u.kicker">FÜR MENSCHEN &amp; SMARTPHONES</span>
+          <h2 data-i18n="u.title">In 10 Sekunden als App auf deinem Gerät.</h2>
+          <ol class="step-list">
+            <li data-i18n="u.s1">Öffne den <strong>AYA° Browser</strong> direkt über <code>aya://woda</code> — ohne Account, ohne Passwort.</li>
+            <li data-i18n="u.s2">Tippe auf <strong>„App installieren“</strong> (iPhone: Teilen → Home-Bildschirm · Android/PC: App installieren).</li>
+            <li data-i18n="u.s3">Deine Post-Quantum <strong>AYA°DID</strong> wird lokal erzeugt — ab sofort laufen <code>aya://woda</code>, <code>aya://neco</code> und <code>aya://eudi</code> sogar offline.</li>
+          </ol>
+          <div class="panel-actions">
+            <a href="/aya?uri=aya://woda" class="btn-primary" data-i18n="u.btn1">AYA° Browser jetzt starten →</a>
+            <a href="/aya?uri=aya://names" class="btn-outline" data-i18n="u.btn2">Punktlose Domain sichern</a>
+          </div>
+        </article>
+
+        <article class="panel">
+          <span class="panel-kicker" data-i18n="dev.kicker">FÜR ENTWICKLER, WEBSITES &amp; KIS</span>
+          <h2 data-i18n="dev.title">Jede Website spricht AYA PROTOCOL in 3 Zeilen.</h2>
+          <pre class="code-box"><code id="dev-snippet">&lt;script src="https://wodaonce.web.app/aya-sdk.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const aya = await AYA.init();
+  const woda = await AYA.resolveName('aya://woda');
+  const proof = await aya.sign('neco:connect', woda);
+  console.log(aya.did, woda.uri, proof.verified); // true ✓
+&lt;/script&gt;</code></pre>
+          <div class="panel-actions">
+            <button id="btn-copy-snippet" class="btn-primary" type="button" data-i18n="dev.copy">Snippet kopieren</button>
+            <a href="/llms.txt" target="_blank" rel="noopener" class="btn-outline">llms.txt für KIs ↗</a>
+            <a href="https://github.com/HPGHuber/aya" target="_blank" rel="noopener" class="btn-outline">HPGHuber/aya ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <p class="eyebrow" style="margin-bottom:8px;">AYA PROTOCOL • MIT OPEN SOURCE</p>
+            <h2 data-i18n="cta.title">Bereit für das Web nach ICANN?</h2>
+            <p data-i18n="cta.sub">Starte jetzt direkt in <code>aya://woda</code>, verbinde dich mit <code>aya://neco</code> oder teile den offenen Standard mit jedem Menschen und Entwickler.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="/aya?uri=aya://woda" class="btn-primary btn-lg" data-i18n="cta.b1">AYA° Browser öffnen →</a>
+            <a href="/standard" class="btn-outline btn-lg" data-i18n="cta.b2">AYA-RFC-0001 lesen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>AYA° PROTOCOL</strong> • <code>aya://woda</code> • Post-Quantum ICANN-Free Web4 Standard (MIT)</div>
+      <div class="footer-links">
+        <a href="/aya?uri=aya://woda">AYA° Browser</a>
+        <a href="/standard">AYA-RFC-0001</a>
+        <a href="/landing">WODA 4.0</a>
+        <a href="/aya-registry.json">ANS Registry</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/HPGHuber/aya" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <div id="browser-toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="landing-toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="/aya-sdk.js"></script>
-  <script type="module" src="/js/browser.js"></script>
+  <script type="module" src="/js/browserLanding.js"></script>
 </body>
 </html>

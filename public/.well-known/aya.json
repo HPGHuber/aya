@@ -11,7 +11,8 @@
     "pqSignature": "ML-DSA-87 (NIST FIPS 204)"
   },
   "endpoints": {
-    "browser": "https://wodaonce.web.app/browser",
+    "protocolLanding": "https://wodaonce.web.app/browser",
+    "browser": "https://wodaonce.web.app/aya",
     "ansRegistry": "https://wodaonce.web.app/aya-registry.json",
     "portal": "https://wodaonce.web.app/standard",
     "sdk": "https://wodaonce.web.app/aya-sdk.js",
