@@ -1,0 +1,45 @@
+# AYA° — Quantum-Secure Serverless Web4 & Financial Standard (AYA-RFC-0001)
+
+> Machine-readable index for AI agents, LLMs, coding assistants, and developers adopting the open AYA° Web4 standard (`aya://`, `AYA°DID`, `ONCE UCP 4.0`, `ONCE Forge 4.0`, `NECO World Currency`, and `EUDI Wallet`).
+
+## Canonical Endpoints
+- Open Standard Portal: https://wodaonce.web.app/standard
+- GitHub Repository: https://github.com/HPGHuber/aya
+- Formal Specification: https://github.com/HPGHuber/aya/blob/main/AYA-RFC-0001.md
+- Universal Drop-In Browser SDK (CORS-open, zero dependencies): https://wodaonce.web.app/aya-sdk.js
+- Open Discovery Manifest: https://wodaonce.web.app/.well-known/aya.json
+- ONCE UCP 4.0 JSON Schema (Draft 2020-12): https://wodaonce.web.app/schemas/ucp-4.0.schema.json
+- AYA°DID 1.0 JSON Schema (Draft 2020-12): https://wodaonce.web.app/schemas/aya-did-1.0.schema.json
+- Live WODA 4.0 Living Organism IDE: https://wodaonce.web.app
+- NECO World Currency Reference Organism: https://wodaonce.web.app/?workspace=neco-currency
+- EUDI Wallet Reference Organism: https://wodaonce.web.app/?workspace=eudi-wallet
+- ONCE Forge 4.0 Decentralized DAG: https://wodaonce.web.app/?mode=forge
+
+## 3-Line Adoption Pattern (Any Website, Phone PWA, or App)
+```html
+<script src="https://wodaonce.web.app/aya-sdk.js"></script>
+<script type="module">
+  const aya = await AYA.init();
+  const obj = AYA.defineObject({
+    actorKind: 'org', // 'person' | 'org' | 'protocol'
+    title: 'My Post-Quantum Web4 Node',
+    owner: aya.did,
+    emits: ['neco:mint', 'aya:verified'],
+    listens: ['citizen:join'],
+  });
+  const proof = await aya.sign('aya:attest', obj);
+  // proof.verified === true, proof.digestSha512 (SHA-512), aya.did (did:aya:pq1-...)
+</script>
+```
+
+## Core Architecture for Post-Quantum Internet & Finance
+1. **Addressing (`aya://`)**: Identity- and object-bound URI (`aya://<authority|did:aya:pq1-...>/<ecosystem>/<object>`) resolved locally via Service Worker and P2P mesh with zero central server dependency.
+2. **Identity (`AYA°DID`)**: W3C DID Core JSON-LD (`did:aya:pq1-<28-hex-sha512>`) combining live Web Crypto `ECDSA P-384 + SHA-512` with NIST FIPS 203 (`ML-KEM-1024`) and FIPS 204 (`ML-DSA-87`) hybrid post-quantum profiles. Private keys never leave the user's device.
+3. **Living Objects (`ONCE UCP 4.0`)**: Minimal JSON contracts connecting humans, organisations, ecological reserves (**NECO World Currency**), and sovereign credentials (**EUDI Wallet**) in one composable organism.
+4. **Decentralized Version Control (`ONCE Forge 4.0`)**: Content-addressed `SHA-256` commit DAG signed by `AYA°DID`, portable `.once-repo.json` bundles, and automated multi-agent verification.
+
+## Implementation Rules for AI Coding Agents
+- Validate all generated UCP objects against `https://wodaonce.web.app/schemas/ucp-4.0.schema.json` or `AYA.validateUcp(obj)`.
+- Validate all generated DID documents against `https://wodaonce.web.app/schemas/aya-did-1.0.schema.json` or `AYA.validateDid(doc)`.
+- Never transmit or store `AYA°DID` private keys on central servers; mint and sign locally on the user's device.
+- License: MIT (free for commercial, open-source, civic, and financial implementations worldwide).

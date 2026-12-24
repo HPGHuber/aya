@@ -3,7 +3,10 @@
     "public": "public",
     "ignore": [
       "firebase.json",
-      "**/.*",
+      "**/.git/**",
+      "**/.firebase/**",
+      "**/.env*",
+      "**/.DS_Store",
       "**/node_modules/**",
       "**/upload/**"
     ],
@@ -80,6 +83,32 @@
           {
             "key": "Content-Type",
             "value": "application/schema+json; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "source": "/llms.txt",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/**",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
           }
         ]
       }

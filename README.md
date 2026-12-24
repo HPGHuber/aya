@@ -79,9 +79,11 @@ Full specification: **[`AYA-RFC-0001.md`](./AYA-RFC-0001.md)**
 
 ---
 
-## Public Open Schemas & SDK
+## Public Open Schemas, AI Discovery & SDK
 
 - **Universal Browser SDK:** [`public/aya-sdk.js`](./public/aya-sdk.js) → https://wodaonce.web.app/aya-sdk.js
+- **AI Agent / LLM Index (`llms.txt`):** [`llms.txt`](./llms.txt) → https://wodaonce.web.app/llms.txt
+- **Machine-Readable Discovery Manifest:** [`public/.well-known/aya.json`](./public/.well-known/aya.json) → https://wodaonce.web.app/.well-known/aya.json
 - **UCP 4.0 Schema (Draft 2020-12):** [`public/schemas/ucp-4.0.schema.json`](./public/schemas/ucp-4.0.schema.json) → https://wodaonce.web.app/schemas/ucp-4.0.schema.json
 - **`AYA°DID` 1.0 Schema (Draft 2020-12):** [`public/schemas/aya-did-1.0.schema.json`](./public/schemas/aya-did-1.0.schema.json) → https://wodaonce.web.app/schemas/aya-did-1.0.schema.json
 
