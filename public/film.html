@@ -1,103 +1,176 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AYA° Ecosystem — 90s Imagefilm (Datenschutz × Post-Quantum-Sicherheit)</title>
-  <meta name="description" content="Der offizielle 90-Sekunden-Imagefilm zum AYA° Ecosystem: Wie aya://woda, AYA°DID, NECO Weltwährung, EUDI Wallet und ONCE Forge Datenschutz und Post-Quantum-Sicherheit in einer Architektur vereinen." />
-  <meta name="theme-color" content="#0A0E14" />
+  <title>AYA.WORLD — Imagefilm (Datenschutz und Sicherheit in einem)</title>
+  <meta name="description" content="Der ruhige 96-Sekunden-Imagefilm zu AYA.WORLD: Eng verbunden, ganz eigenständig — wie AYA Wallet, AYA°DID, WODA:ONCE, NECO und die gemeinnützige AYA Union Datenschutz und Sicherheit in einer offenen Architektur vereinen." />
+  <meta name="theme-color" content="#F7F8F6" />
   <link rel="icon" type="image/svg+xml" href="/icons/aya-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/film.css" />
 </head>
 <body>
-  <header class="film-header" role="banner">
-    <div class="fh-left">
-      <a href="/browser" class="brand">
-        <img src="/icons/aya-icon.svg" alt="" width="28" height="28" />
-        <span>AYA° <strong>FILM</strong></span>
+  <!-- LIGHT FROSTED EDITORIAL HEADER (1:1 AYA.WORLD STYLE) -->
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a href="/browser" class="brand" aria-label="AYA.WORLD — Connecting. Together.">
+        <svg class="aya-wordmark" viewBox="0 0 112 34" aria-hidden="true">
+          <defs>
+            <linearGradient id="ayaGrad" x1="0%" y1="0%" x2="100%" y2="20%">
+              <stop offset="0%" stop-color="#006C84" />
+              <stop offset="42%" stop-color="#2C7FA8" />
+              <stop offset="76%" stop-color="#6A5FB0" />
+              <stop offset="100%" stop-color="#8A5A9E" />
+            </linearGradient>
+          </defs>
+          <path d="M8 25 C14 7, 26 7, 32 25 M42 10 C48 26, 56 26, 62 10 M52 24 L46 31 M74 25 C80 7, 92 7, 98 25" fill="none" stroke="url(#ayaGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-tagline">Connecting. Together.</span>
       </a>
-      <span class="fh-meta">90s KEYNOTE IMAGEFILM • 16:9 HD</span>
-    </div>
 
-    <div class="fh-actions">
-      <button id="btn-lang" class="btn-ghost" type="button" title="Sprache wechseln (DE / EN)">EN</button>
-      <a href="/browser" class="btn-ghost">AYA Protocol</a>
-      <a href="/aya?uri=aya://woda" class="btn-primary">aya://woda öffnen →</a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="/browser" data-i18n="nav.protocol">AYA Protocol</a>
+        <a href="/aya?uri=aya://woda" data-i18n="nav.browser">aya://woda</a>
+        <a href="/standard" data-i18n="nav.standard">Open Standard</a>
+        <a href="https://aya.interiorsphere.com/#aya-world" target="_blank" rel="noopener">AYA.WORLD ↗</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Sprache wählen">
+        <button id="lang-en" class="lang-btn" type="button">EN</button>
+        <button id="lang-de" class="lang-btn active" type="button">DE</button>
+      </div>
     </div>
   </header>
 
-  <main class="film-main">
-    <div class="stage-wrap" id="stage-wrap">
-      <!-- 16:9 Full-HD Cinema Canvas -->
-      <div class="cinema-frame" id="cinema-frame">
-        <canvas id="film-canvas" width="1920" height="1080" aria-label="AYA Ecosystem 90-Sekunden Imagefilm"></canvas>
-
-        <!-- Center Play Overlay (when paused at start) -->
-        <button id="big-play-btn" class="big-play-btn" type="button" aria-label="Imagefilm abspielen">
-          <span class="play-ring">▶</span>
-          <span class="play-label" data-i18n="ui.playHero">Imagefilm abspielen (1:30)</span>
-          <span class="play-sub" data-i18n="ui.playSub">Mit Soundtrack, deutschem Voiceover &amp; Untertiteln</span>
-        </button>
-
-        <!-- Recording Indicator -->
-        <div id="rec-badge" class="rec-badge hidden">
-          <span class="rec-dot"></span>
-          <span id="rec-status">Aufnahme läuft… (wird am Ende automatisch gespeichert)</span>
-        </div>
+  <main>
+    <!-- LIGHT EDITORIAL INTRO -->
+    <section class="intro-band">
+      <div class="wrap intro-inner">
+        <p class="mono-crumb" data-i18n="intro.crumb">START / AYA.WORLD / IMAGEFILM</p>
+        <h1 class="editorial-h1" data-i18n="intro.title">AYA.WORLD IN 96 SEKUNDEN.</h1>
+        <p class="intro-lead" data-i18n="intro.lead">
+          Wie getrennte Systeme durch eine offene Ebene zusammenwachsen — und warum Datenschutz und Sicherheit in der AYA Wallet kein Widerspruch mehr sind.
+        </p>
       </div>
+    </section>
 
-      <!-- Cinema Controls Bar -->
-      <div class="controls-panel">
-        <div class="timeline-wrap">
-          <input id="seek-bar" class="seek-bar" type="range" min="0" max="90" step="0.1" value="0" aria-label="Zeitachse" />
-          <div class="chapter-markers" id="chapter-markers"></div>
-        </div>
+    <!-- DEEP PETROL CINEMA BAND (#00252F -> #08394A) -->
+    <section class="cinema-band" id="cinema-section">
+      <div class="wrap cinema-inner">
+        <div class="cinema-frame" id="cinema-frame">
+          <canvas id="film-canvas" width="1920" height="1080" aria-label="AYA.WORLD 96-Sekunden Imagefilm"></canvas>
 
-        <div class="controls-row">
-          <div class="ctrl-left">
-            <button id="btn-play-pause" class="btn-primary btn-ctrl" type="button">▶ Abspielen</button>
-            <button id="btn-restart" class="btn-ghost btn-ctrl" type="button" title="Von vorne starten">↺</button>
-            <span id="time-display" class="time-code">0:00 / 1:30</span>
-          </div>
+          <!-- Clean Minimalist Play Curtain -->
+          <button id="big-play-btn" class="big-play-btn" type="button" aria-label="Imagefilm abspielen">
+            <span class="play-circle">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><polygon points="7,4 20,12 7,20" /></svg>
+            </span>
+            <span class="play-title" data-i18n="ui.playTitle">FILM ABSPIELEN · 1:36</span>
+            <span class="play-sub" data-i18n="ui.playSub">Ruhiges Felt-Piano · Sprechertext · Untertitel</span>
+          </button>
 
-          <div class="ctrl-right">
-            <button id="btn-music" class="btn-toggle active" type="button" title="Ambient Soundtrack ein/aus">♪ Musik: AN</button>
-            <button id="btn-voice" class="btn-toggle active" type="button" title="Voiceover-Sprecher ein/aus">◉ Stimme: AN</button>
-            <button id="btn-subs" class="btn-toggle active" type="button" title="Untertitel ein/aus">CC: AN</button>
-            <button id="btn-export-webm" class="btn-ghost btn-ctrl" type="button" title="Film als .webm Video aufnehmen & herunterladen">↓ Video exportieren</button>
-            <button id="btn-fullscreen" class="btn-ghost btn-ctrl" type="button" title="Vollbild">⛶</button>
+          <!-- Recording Indicator -->
+          <div id="rec-badge" class="rec-badge hidden">
+            <span class="rec-dot"></span>
+            <span data-i18n="ui.recording">HD-Export läuft · Datei wird am Ende automatisch geladen</span>
           </div>
         </div>
+
+        <!-- RESTRAINED EDITORIAL TRANSPORT BAR -->
+        <div class="transport-bar">
+          <div class="timeline-track">
+            <input id="seek-bar" class="seek-bar" type="range" min="0" max="96" step="0.1" value="0" aria-label="Film-Zeitachse" />
+          </div>
+
+          <div class="transport-row">
+            <div class="tr-left">
+              <button id="btn-play-pause" class="tr-primary" type="button">▶ Abspielen</button>
+              <button id="btn-restart" class="tr-ghost" type="button" title="Von vorne starten">↺</button>
+              <span id="time-display" class="tr-time">0:00 / 1:36</span>
+            </div>
+
+            <div class="tr-right">
+              <button id="btn-music" class="tr-toggle active" type="button">MUSIK: AN</button>
+              <button id="btn-voice" class="tr-toggle active" type="button">SPRECHER: AN</button>
+              <button id="btn-subs" class="tr-toggle active" type="button">UNTERTITEL: AN</button>
+              <button id="btn-export-webm" class="tr-ghost" type="button" data-i18n="ui.export">↓ Video (.webm)</button>
+              <button id="btn-fullscreen" class="tr-ghost" type="button" title="Vollbild">⛶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-ACT ARCHITECTURAL CHAPTER INDEX -->
+        <div class="acts-grid" id="acts-grid" aria-label="Sechs Akte des Imagefilms"></div>
       </div>
+    </section>
 
-      <!-- 5-ACT INTERACTIVE CHAPTER STRIP -->
-      <section class="acts-strip" aria-label="Kapitel des Imagefilms">
-        <div class="acts-grid" id="acts-grid"></div>
-      </section>
+    <!-- LIGHT EDITORIAL BREAKDOWN: DATENSCHUTZ UND SICHERHEIT IN EINEM -->
+    <section class="detail-band">
+      <div class="wrap">
+        <p class="mono-crumb" data-i18n="det.kicker">DATENSCHUTZ UND SICHERHEIT · IM DETAIL</p>
+        <h2 class="editorial-h2" data-i18n="det.title">Eng verbunden. Ganz eigenständig.</h2>
+        <p class="detail-intro" data-i18n="det.intro">
+          Wie zwei Seifenblasen, die eine gemeinsame Wand teilen und doch ihren eigenen Raum behalten, verbindet AYA.WORLD Identität, Geld, Eigentum und Mitbestimmung — ohne zentrale Datensilos.
+        </p>
 
-      <!-- PRIVACY × SECURITY SUMMARY STRIP -->
-      <section class="convergence-strip">
-        <div class="conv-card">
-          <span class="conv-kicker">DATENSCHUTZ BY ARCHITECTURE</span>
-          <h2>Deine Daten verlassen niemals dein Gerät.</h2>
-          <ul>
-            <li><strong>Lokale AYA°DID:</strong> Private Schlüssel entstehen direkt auf deinem Smartphone/PC — kein Cloud-Konto, kein Passwort.</li>
-            <li><strong>0 DNS-Leaks:</strong> <code>aya://woda</code>, <code>aya://neco</code> und <code>aya://eudi</code> lösen lokal in &lt; 1 ms auf — kein Anbieter liest mit.</li>
-            <li><strong>Zero-Knowledge EUDI Wallet:</strong> Du zeigst nur den nötigen Nachweis — niemals deinen ganzen Datensatz.</li>
-          </ul>
+        <div class="pillars-grid">
+          <article class="pillar">
+            <span class="pillar-mono">01 · AYA WALLET &amp; AYA°DID</span>
+            <h3 data-i18n="p1.t">Schlüssel bleiben auf deinem Gerät.</h3>
+            <p data-i18n="p1.b">Kryptografische Schlüssel entstehen direkt in deiner Hand (W3C DID, eIDAS 2.0 / walt.id, Post-Quantum-Hybrid). Passwortloses Anmelden, KYC ohne Datensilos — deine Daten werden niemals verkauft.</p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-mono">02 · BIOID LEBENDERKENNUNG</span>
+            <h3 data-i18n="p2.t">Mensch bestätigt — keine Fotos gespeichert.</h3>
+            <p data-i18n="p2.b">Eine einmalige Lebenderkennung schützt vor Bots und Doppelkonten, ohne biometrische Datenbanken aufzubauen. Es werden ausdrücklich keine Fotos gespeichert.</p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-mono">03 · OFFENES PROTOKOLL</span>
+            <h3 data-i18n="p3.t">WODA:ONCE, aya:// und Prüfspur.</h3>
+            <p data-i18n="p3.b">Punktlose Adressen wie <code>aya://woda</code>, <code>aya://neco</code> und <code>aya://eudi</code> laufen ohne ICANN und ohne DNS-Tracking. Jede Änderung bleibt kryptografisch nachprüfbar — wo eine Wahl geheim sein muss, bleibt sie geheim.</p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-mono">04 · ZWEI SÄULEN</span>
+            <h3 data-i18n="p4.t">Gemeinnützig getragen, offen für alle.</h3>
+            <p data-i18n="p4.b">Die gemeinnützige AYA Union hält das offene Protokoll unabhängig von einzelnen Konzernen oder Banken; die AYA Holding speist eine feste 10-%-Gemeinwohl-Quote in AYA Commons und den regionalen Übergang ab Münsing im Fünfseenland.</p>
+          </article>
         </div>
-        <div class="conv-card conv-card-teal">
-          <span class="conv-kicker conv-kicker-teal">POST-QUANTUM-SICHERHEIT AB WERK</span>
-          <h2>Geschützt heute — und vor Quantencomputern.</h2>
-          <ul>
-            <li><strong>NIST Post-Quantum Hybrid:</strong> <code>ML-KEM-1024</code> (FIPS 203) + <code>ML-DSA-87</code> (FIPS 204) + Live <code>ECDSA P-384</code> + <code>SHA-512</code>.</li>
-            <li><strong>0 ICANN · 0 Certificate Authorities:</strong> Selbstzertifizierende Domains ohne DNS-Spoofing oder CA-Ausfall.</li>
-            <li><strong>Serverless &amp; Manipulationssicher:</strong> Offline Service Worker + inhaltsadressierter <code>SHA-256</code>-DAG in ONCE Forge.</li>
-          </ul>
+
+        <div class="dotted-divider" aria-hidden="true"></div>
+
+        <div class="next-row">
+          <div>
+            <p class="mono-crumb">WEITERENTDECKEN</p>
+            <h3 class="next-title" data-i18n="next.title">Direkt in AYA.WORLD und aya://woda eintauchen.</h3>
+          </div>
+          <div class="next-actions">
+            <a href="/aya?uri=aya://woda" class="btn-petrol" data-i18n="next.b1">aya://woda im AYA° Browser →</a>
+            <a href="/browser" class="btn-line" data-i18n="next.b2">AYA Protocol Übersicht</a>
+            <a href="https://aya.interiorsphere.com/#aya-world" target="_blank" rel="noopener" class="btn-line">aya.interiorsphere.com ↗</a>
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-meta">AYA.WORLD · Connecting. Together. · Offenes Protokoll (MIT)</div>
+      <div class="footer-links">
+        <a href="/aya?uri=aya://woda">aya://woda</a>
+        <a href="/browser">AYA Protocol</a>
+        <a href="/standard">AYA-RFC-0001</a>
+        <a href="https://github.com/HPGHuber/aya" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://aya.interiorsphere.com/#aya-world" target="_blank" rel="noopener">AYA.WORLD</a>
+      </div>
+    </div>
+  </footer>
 
   <div id="film-toast" class="toast hidden" role="status" aria-live="polite"></div>
 
