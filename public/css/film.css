@@ -162,8 +162,7 @@ code {
 
 .cinema-frame {
   position: relative;
-  width: 100%;
-  max-height: min(64vh, 580px);
+  width: min(100%, calc(62vh * 16 / 9));
   aspect-ratio: 16 / 9;
   margin: 0 auto;
   overflow: hidden;

@@ -722,6 +722,15 @@ class AyaWorldFilmPlayer {
   }
 
   _drawFourColumns(ctx, metrics, x, y, totalW, localT, titleColor, subColor, ruleColor) {
+    // Soft horizontal petrol scrim so text stays razor-sharp even across bright sphere rims
+    const bandGrad = ctx.createLinearGradient(0, y - 34, 0, y + 175);
+    bandGrad.addColorStop(0, 'rgba(0, 37, 47, 0)');
+    bandGrad.addColorStop(0.28, 'rgba(0, 37, 47, 0.56)');
+    bandGrad.addColorStop(0.85, 'rgba(0, 37, 47, 0.62)');
+    bandGrad.addColorStop(1, 'rgba(0, 37, 47, 0)');
+    ctx.fillStyle = bandGrad;
+    ctx.fillRect(0, y - 34, this.canvas.width, 210);
+
     const gap = 42;
     const colW = (totalW - gap * 3) / 4;
     metrics.forEach(([title, desc], idx) => {
