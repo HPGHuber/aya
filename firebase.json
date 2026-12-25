@@ -62,6 +62,21 @@
         "source": "/AYA",
         "destination": "/aya",
         "type": 301
+      },
+      {
+        "source": "/FILM",
+        "destination": "/film",
+        "type": 301
+      },
+      {
+        "source": "/video",
+        "destination": "/film",
+        "type": 301
+      },
+      {
+        "source": "/VIDEO",
+        "destination": "/film",
+        "type": 301
       }
     ],
     "rewrites": [

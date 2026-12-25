@@ -352,6 +352,9 @@ app.get(['/browser', '/BROWSER', '/aya-protocol'], (_req, res) => {
 app.get(['/aya', '/AYA'], (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'aya.html'));
 });
+app.get(['/film', '/FILM', '/video', '/VIDEO'], (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'film.html'));
+});
 app.get(['/standard', '/STANDARD', '/rfc', '/spec'], (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'standard.html'));
 });

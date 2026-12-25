@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYA° Ecosystem — 90s Imagefilm (Datenschutz × Post-Quantum-Sicherheit)</title>
+  <meta name="description" content="Der offizielle 90-Sekunden-Imagefilm zum AYA° Ecosystem: Wie aya://woda, AYA°DID, NECO Weltwährung, EUDI Wallet und ONCE Forge Datenschutz und Post-Quantum-Sicherheit in einer Architektur vereinen." />
+  <meta name="theme-color" content="#0A0E14" />
+  <link rel="icon" type="image/svg+xml" href="/icons/aya-icon.svg" />
+  <link rel="stylesheet" href="/css/film.css" />
+</head>
+<body>
+  <header class="film-header" role="banner">
+    <div class="fh-left">
+      <a href="/browser" class="brand">
+        <img src="/icons/aya-icon.svg" alt="" width="28" height="28" />
+        <span>AYA° <strong>FILM</strong></span>
+      </a>
+      <span class="fh-meta">90s KEYNOTE IMAGEFILM • 16:9 HD</span>
+    </div>
+
+    <div class="fh-actions">
+      <button id="btn-lang" class="btn-ghost" type="button" title="Sprache wechseln (DE / EN)">EN</button>
+      <a href="/browser" class="btn-ghost">AYA Protocol</a>
+      <a href="/aya?uri=aya://woda" class="btn-primary">aya://woda öffnen →</a>
+    </div>
+  </header>
+
+  <main class="film-main">
+    <div class="stage-wrap" id="stage-wrap">
+      <!-- 16:9 Full-HD Cinema Canvas -->
+      <div class="cinema-frame" id="cinema-frame">
+        <canvas id="film-canvas" width="1920" height="1080" aria-label="AYA Ecosystem 90-Sekunden Imagefilm"></canvas>
+
+        <!-- Center Play Overlay (when paused at start) -->
+        <button id="big-play-btn" class="big-play-btn" type="button" aria-label="Imagefilm abspielen">
+          <span class="play-ring">▶</span>
+          <span class="play-label" data-i18n="ui.playHero">Imagefilm abspielen (1:30)</span>
+          <span class="play-sub" data-i18n="ui.playSub">Mit Soundtrack, deutschem Voiceover &amp; Untertiteln</span>
+        </button>
+
+        <!-- Recording Indicator -->
+        <div id="rec-badge" class="rec-badge hidden">
+          <span class="rec-dot"></span>
+          <span id="rec-status">Aufnahme läuft… (wird am Ende automatisch gespeichert)</span>
+        </div>
+      </div>
+
+      <!-- Cinema Controls Bar -->
+      <div class="controls-panel">
+        <div class="timeline-wrap">
+          <input id="seek-bar" class="seek-bar" type="range" min="0" max="90" step="0.1" value="0" aria-label="Zeitachse" />
+          <div class="chapter-markers" id="chapter-markers"></div>
+        </div>
+
+        <div class="controls-row">
+          <div class="ctrl-left">
+            <button id="btn-play-pause" class="btn-primary btn-ctrl" type="button">▶ Abspielen</button>
+            <button id="btn-restart" class="btn-ghost btn-ctrl" type="button" title="Von vorne starten">↺</button>
+            <span id="time-display" class="time-code">0:00 / 1:30</span>
+          </div>
+
+          <div class="ctrl-right">
+            <button id="btn-music" class="btn-toggle active" type="button" title="Ambient Soundtrack ein/aus">♪ Musik: AN</button>
+            <button id="btn-voice" class="btn-toggle active" type="button" title="Voiceover-Sprecher ein/aus">◉ Stimme: AN</button>
+            <button id="btn-subs" class="btn-toggle active" type="button" title="Untertitel ein/aus">CC: AN</button>
+            <button id="btn-export-webm" class="btn-ghost btn-ctrl" type="button" title="Film als .webm Video aufnehmen & herunterladen">↓ Video exportieren</button>
+            <button id="btn-fullscreen" class="btn-ghost btn-ctrl" type="button" title="Vollbild">⛶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-ACT INTERACTIVE CHAPTER STRIP -->
+      <section class="acts-strip" aria-label="Kapitel des Imagefilms">
+        <div class="acts-grid" id="acts-grid"></div>
+      </section>
+
+      <!-- PRIVACY × SECURITY SUMMARY STRIP -->
+      <section class="convergence-strip">
+        <div class="conv-card">
+          <span class="conv-kicker">DATENSCHUTZ BY ARCHITECTURE</span>
+          <h2>Deine Daten verlassen niemals dein Gerät.</h2>
+          <ul>
+            <li><strong>Lokale AYA°DID:</strong> Private Schlüssel entstehen direkt auf deinem Smartphone/PC — kein Cloud-Konto, kein Passwort.</li>
+            <li><strong>0 DNS-Leaks:</strong> <code>aya://woda</code>, <code>aya://neco</code> und <code>aya://eudi</code> lösen lokal in &lt; 1 ms auf — kein Anbieter liest mit.</li>
+            <li><strong>Zero-Knowledge EUDI Wallet:</strong> Du zeigst nur den nötigen Nachweis — niemals deinen ganzen Datensatz.</li>
+          </ul>
+        </div>
+        <div class="conv-card conv-card-teal">
+          <span class="conv-kicker conv-kicker-teal">POST-QUANTUM-SICHERHEIT AB WERK</span>
+          <h2>Geschützt heute — und vor Quantencomputern.</h2>
+          <ul>
+            <li><strong>NIST Post-Quantum Hybrid:</strong> <code>ML-KEM-1024</code> (FIPS 203) + <code>ML-DSA-87</code> (FIPS 204) + Live <code>ECDSA P-384</code> + <code>SHA-512</code>.</li>
+            <li><strong>0 ICANN · 0 Certificate Authorities:</strong> Selbstzertifizierende Domains ohne DNS-Spoofing oder CA-Ausfall.</li>
+            <li><strong>Serverless &amp; Manipulationssicher:</strong> Offline Service Worker + inhaltsadressierter <code>SHA-256</code>-DAG in ONCE Forge.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="film-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/film.js"></script>
+</body>
+</html>

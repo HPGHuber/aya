@@ -180,6 +180,28 @@
         "verified": true
       },
       "createdAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "ans": "1.0",
+      "name": "film",
+      "uri": "aya://film",
+      "title": "AYA° 90s Keynote Imagefilm",
+      "description": "90-second HD Imagefilm explaining the AYA° Ecosystem and how Privacy & Post-Quantum Security unite as one architecture.",
+      "ownerDid": "did:aya:pq1-film00genesis00000000000009",
+      "kind": "genesis",
+      "category": "Keynote Film",
+      "accent": "#0EA5E9",
+      "target": {
+        "mode": "ecosystem",
+        "path": "/film",
+        "ucpId": "org.aya.KeynoteImagefilm"
+      },
+      "rootHash": "sha512-film90aya0007c4a1d82e5b8f1c9e72b03d4459c1e72",
+      "signature": {
+        "algorithm": "ML-DSA-87+ECDSA-P384-SHA512",
+        "verified": true
+      },
+      "createdAt": "2026-12-25T00:00:00Z"
     }
   ]
 }
